@@ -1,0 +1,9 @@
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .4s var(--ease),box-shadow .4s,border-color .3s}
+.solid{color:#1a120c;background:linear-gradient(120deg,#f6dcc6,#d8b98a 55%,#e0a98c)}
+.ghost{border:1px solid var(--line);color:var(--cream)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){
+ .solid:hover{transform:translateY(-3px);box-shadow:0 14px 40px -10px rgba(224,169,140,.55)}
+ .ghost:hover{border-color:var(--gold)}
+}
+@media(max-width:860px){.btn{padding:0 24px;font-size:14px;min-height:46px}}

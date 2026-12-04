@@ -1,0 +1,4 @@
+.list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--line);padding-top:22px}
+.list li{display:flex;flex-direction:column;gap:4px}
+.list strong{font-size:22px;font-weight:600}
+.list span{font-size:13px;color:var(--muted)}

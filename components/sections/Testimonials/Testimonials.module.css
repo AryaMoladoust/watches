@@ -1,0 +1,29 @@
+.section{padding:clamp(80px,12vw,150px) 0;background:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-inline:var(--gutter);margin-bottom:clamp(30px,5vw,64px)}
+.title{margin-top:16px;max-width:14em}
+.score{display:flex;align-items:center;gap:16px}
+.score strong{font-family:var(--font-latin),serif;font-size:clamp(48px,6vw,76px);line-height:1;font-weight:500;background:linear-gradient(100deg,#f6dcc6,#d8b98a,#e0a98c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score p{font-size:13px;color:var(--muted);margin-top:4px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px;white-space:nowrap}
+.stars i{font-style:normal;color:rgba(239,230,216,.18)}
+.track{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-inline:var(--gutter)}
+.track li{display:flex}
+.card{position:relative;display:flex;flex-direction:column;gap:22px;width:100%;padding:34px 28px 26px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(120% 70% at 50% 0%,rgba(216,185,138,.07),transparent 60%),#0f0c0b;transition:border-color .4s}
+.mark{font-family:var(--font-latin),serif;font-size:72px;line-height:.6;color:var(--gold);opacity:.7;height:30px}
+.quote{font-size:clamp(15px,1.15vw,17px);line-height:2;color:var(--cream);flex:1}
+.who{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
+.who>div{flex:1;min-width:0}
+.who h3{font-size:15px;font-weight:600}
+.who p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.avatar{width:46px;flex:none;border-radius:50%}
+.avatar span{font-size:0;gap:0}
+@media(hover:hover){.card:hover{border-color:rgba(216,185,138,.45)}}
+@media(max-width:1100px){.track{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-bottom:10px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .track::-webkit-scrollbar{display:none}
+ .track li{flex:0 0 86%;scroll-snap-align:start}
+ .card{padding:28px 22px 22px}
+ .who{flex-wrap:wrap}
+ .who .stars{flex-basis:100%;order:3}
+}
