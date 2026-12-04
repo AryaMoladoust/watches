@@ -1,0 +1,8 @@
+.dots{display:none}
+@media(max-width:700px){
+ .dots{display:flex;justify-content:center;margin-top:14px}
+ .dot{width:28px;height:28px;display:grid;place-items:center;border:0;background:none;cursor:pointer}
+ .dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.28;transition:opacity .2s ease-out,transform .2s var(--ease)}
+ .dot[aria-current="true"]::before{opacity:1;transform:scale(1.55)}
+ .dot:active::before{transform:scale(1.2)}
+}

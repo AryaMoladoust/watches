@@ -2,7 +2,7 @@
 .solid{color:#1a120c;background:linear-gradient(120deg,#f6dcc6,#d8b98a 55%,#e0a98c)}
 .ghost{border:1px solid var(--line);color:var(--cream)}
 .btn:active{transform:scale(.97)}
-@media(hover:hover){
+@media(hover:hover) and (pointer:fine){
  .solid:hover{transform:translateY(-3px);box-shadow:0 14px 40px -10px rgba(224,169,140,.55)}
  .ghost:hover{border-color:var(--gold)}
 }

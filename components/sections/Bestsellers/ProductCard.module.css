@@ -1,8 +1,9 @@
-.card{position:relative;list-style:none;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:28px;padding:18px 18px 20px;background:radial-gradient(120% 70% at 50% 0%,rgba(216,185,138,.09),transparent 60%),#0f0c0b;transition:border-color .4s}
+.card{position:relative;width:100%;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:28px;padding:18px 18px 20px;background:radial-gradient(120% 70% at 50% 0%,rgba(216,185,138,.09),transparent 60%),#0f0c0b;transition:border-color .4s}
 .top{display:flex;justify-content:space-between;align-items:center;min-height:36px}
 .badge{font-size:12px;padding:6px 14px;border-radius:999px;color:#1a120c;font-weight:600;background:linear-gradient(120deg,#f6dcc6,#d8b98a)}
-.like{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;transition:.3s}
-.like svg{fill:none;stroke:var(--cream);stroke-width:1.6;transition:.3s}
+.like{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--ease)}
+.like:active{transform:scale(.92)}
+.like svg{fill:none;stroke:var(--cream);stroke-width:1.6;transition:fill .2s ease,stroke .2s ease}
 .liked svg{fill:var(--rose);stroke:var(--rose)}
 .art{position:relative;height:clamp(220px,28vw,300px);display:grid;place-items:center;margin-block:6px}
 .art svg{height:100%;filter:drop-shadow(0 24px 24px rgba(0,0,0,.6));transition:transform .8s var(--ease)}
@@ -13,9 +14,10 @@
 .buy{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .buy b{font-size:17px;font-weight:600;color:var(--gold)}
 .buy small{font-size:11px;color:var(--muted);font-weight:400}
-.add{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);font:inherit;font-size:13px;cursor:pointer;transition:.3s}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);font:inherit;font-size:13px;cursor:pointer;transition:transform .16s var(--ease)}
+.like:active{transform:scale(.92)}
 .add:active{transform:scale(.96)}
-@media(hover:hover){
+@media(hover:hover) and (pointer:fine){
  .card{transition:transform .6s var(--ease),border-color .4s}
  .card:hover{transform:translateY(-8px)!important;border-color:rgba(216,185,138,.5)}
  .card:hover .art svg{transform:scale(1.06) rotate(-4deg)}
@@ -25,3 +27,4 @@
 
 .photo{object-fit:contain}
 .buy b{letter-spacing:.01em}
+@media(pointer:coarse){.like{width:44px;height:44px}}

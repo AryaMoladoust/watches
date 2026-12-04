@@ -10,9 +10,9 @@ import s from "./ProductCard.module.css";
 export default function ProductCard({ item, index }: { item: Product; index: number }) {
   const [liked, setLiked] = useState(false);
   return (
-    <motion.li className={s.card}
-      initial={{ opacity: 0, y: 70 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={revealViewport} transition={{ duration: 1, ease, delay: (index % 4) * 0.1 }}>
+    <motion.div className={s.card}
+      initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={revealViewport} transition={{ duration: 0.8, ease, delay: (index % 4) * 0.06 }}>
       <div className={s.top}>
         {item.badge ? <span className={s.badge}>{item.badge}</span> : <span />}
         <button className={`${s.like} ${liked ? s.liked : ""}`} onClick={() => setLiked(!liked)}
@@ -34,6 +34,6 @@ export default function ProductCard({ item, index }: { item: Product; index: num
         <b>{item.price} <small>{bestsellers.currency}</small></b>
         <button className={s.add}>{bestsellers.add}</button>
       </div>
-    </motion.li>
+    </motion.div>
   );
 }

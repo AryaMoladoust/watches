@@ -1,0 +1,4 @@
+.list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.list li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.list b{font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+.list span{font-size:11px;color:var(--muted)}

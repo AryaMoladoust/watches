@@ -5,6 +5,7 @@ export const brand = "AURUM";
 export const navLinks = [
   { label: "خانه", href: "#top" },
   { label: "پرفروش‌ها", href: "#bestsellers" },
+  { label: "نسخه محدود", href: "#featured" },
   { label: "داستان ما", href: "#story" },
   { label: "تماس", href: "#footer" },
 ];
@@ -71,6 +72,30 @@ export const story = {
     { value: 12, suffix: "", label: "سال تجربه" },
     { value: 98, suffix: "٪", label: "رضایت مشتریان" },
   ],
+};
+
+export const featured = {
+  eyebrow: "نسخه محدود",
+  badge: "فقط ۲۰۰ عدد در جهان",
+  name: ["Noir", "Édition"],
+  tagline: "ساعتی که فقط ۲۰۰ نفر صاحبش می‌شوند",
+  text: "موومنت اسکلتی دست‌ساز، کیس رزگلد ۱۸ عیار و شماره‌گذاری اختصاصی روی هر قطعه. پیش‌فروش تا تکمیل ظرفیت ادامه دارد.",
+  image: undefined as string | undefined, // مثلاً "/featured/edition.webp"
+  specs: [
+    ["۱۸ عیار", "کیس رزگلد"],
+    ["اسکلتی", "موومنت دست‌ساز"],
+    ["۲۰۰ عدد", "شماره‌گذاری‌شده"],
+  ],
+  deadline: "2027-01-15T23:59:59+03:30",
+  countdownLabel: "تا پایان پیش‌فروش",
+  units: ["روز", "ساعت", "دقیقه", "ثانیه"],
+  priceLabel: "قیمت پیش‌فروش",
+  price: "۳۸۴٬۰۰۰٬۰۰۰",
+  currency: "تومان",
+  left: "۷۳ عدد باقی مانده",
+  leftRatio: 0.365, // سهم باقی‌مانده از ۲۰۰
+  primary: { label: "رزرو نسخه من", href: "#" },
+  secondary: { label: "مشاهده جزئیات", href: "#story" },
 };
 
 export type Testimonial = { quote: string; name: string; meta: string; product: string; rating: number; photo?: string };

@@ -1,8 +1,9 @@
-.footer{padding:70px var(--gutter) 32px;background:#0a0807;border-top:1px solid var(--line)}
+.footer{padding:70px var(--gutter) calc(32px + env(safe-area-inset-bottom));background:#0a0807;border-top:1px solid var(--line)}
 .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 .logo{font-family:var(--font-latin),serif;font-size:30px;letter-spacing:.38em}
 .top p{margin-top:16px;color:var(--muted);font-size:14px}
 .top ul{list-style:none;display:grid;gap:14px;align-content:start;font-size:14px;color:var(--muted)}
-.top a:hover{color:var(--gold)}
+.top a{display:inline-block;padding:6px 0;transition:color .2s ease}
+@media(hover:hover) and (pointer:fine){.top a:hover{color:var(--gold)}}
 .copy{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 @media(max-width:700px){.top{grid-template-columns:1fr 1fr}.top>div{grid-column:1/-1}.footer{padding-top:50px}}
