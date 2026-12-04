@@ -28,3 +28,5 @@
 .photo{object-fit:contain}
 .buy b{letter-spacing:.01em}
 @media(pointer:coarse){.like{width:44px;height:44px}}
+.info a{display:block}
+.art:active svg{transform:scale(.97)}

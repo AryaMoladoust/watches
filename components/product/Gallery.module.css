@@ -1,0 +1,26 @@
+.wrap{position:relative;min-width:0}
+.stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:28px;
+ background:radial-gradient(80% 60% at 50% 40%,rgba(224,169,140,.16),transparent 70%),#0d0a09}
+.stage::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:center;height:clamp(380px,76vh,700px)}
+.svg{height:92%;width:auto;max-width:92%;overflow:visible;filter:drop-shadow(0 36px 40px rgba(0,0,0,.55))}
+.photo{width:min(86%,520px);border-radius:20px}
+.thumbs{display:flex;gap:12px;margin-top:14px}
+.thumb{position:relative;width:76px;height:76px;padding:0;border:1px solid var(--line);border-radius:16px;background:#0d0a09;overflow:hidden;cursor:pointer;opacity:.6;transition:opacity .2s ease,border-color .2s ease,transform .16s var(--ease)}
+.thumb[aria-current="true"]{opacity:1;border-color:var(--gold)}
+.thumb:active{transform:scale(.96)}
+.pv{display:grid;place-items:center;width:100%;height:100%;pointer-events:none}
+.pv svg{height:88%;width:auto}
+.pv>div{width:80%}
+@media(hover:hover) and (pointer:fine){.thumb:hover{opacity:1}}
+
+@media(max-width:860px){
+ .wrap{margin-inline:calc(var(--gutter) * -1)}
+ .stage{border-radius:0;border-inline:0}
+ .slide{height:min(118vw,68svh)}
+ .thumbs{justify-content:center;gap:0;margin-top:8px}
+ .thumb{width:28px;height:28px;border:0;border-radius:0;background:none;overflow:visible;opacity:1;display:grid;place-items:center}
+ .pv{display:none}
+ .thumb::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.28;transition:opacity .2s ease-out,transform .2s var(--ease)}
+ .thumb[aria-current="true"]::before{opacity:1;transform:scale(1.55)}
+}

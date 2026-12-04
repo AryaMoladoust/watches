@@ -3,10 +3,10 @@ export type Metal = [string, string, string]; // روشن، میانی، تیر�
 export const brand = "AURUM";
 
 export const navLinks = [
-  { label: "خانه", href: "#top" },
-  { label: "پرفروش‌ها", href: "#bestsellers" },
-  { label: "نسخه محدود", href: "#featured" },
-  { label: "داستان ما", href: "#story" },
+  { label: "خانه", href: "/#top" },
+  { label: "پرفروش‌ها", href: "/#bestsellers" },
+  { label: "نسخه محدود", href: "/#featured" },
+  { label: "داستان ما", href: "/#story" },
   { label: "تماس", href: "#footer" },
 ];
 
@@ -14,8 +14,8 @@ export const hero = {
   eyebrow: "کالکشن جدید ۲۰۲۷",
   lines: ["زمان را", "با شکوه", "به دست بگیر"],
   lead: "ساعت‌های مکانیکی و اتوماتیک با طراحی ماندگار؛ منتخب، اصل و با گارانتی معتبر.",
-  primary: { label: "مشاهده پرفروش‌ها", href: "#bestsellers" },
-  secondary: { label: "داستان برند", href: "#story" },
+  primary: { label: "مشاهده پرفروش‌ها", href: "/#bestsellers" },
+  secondary: { label: "داستان برند", href: "/#story" },
   storyEyebrow: "جزئیات ساخت",
   storyTitle: ["ساخته‌شده", "برای"],
   storyAccent: "ماندن",
@@ -38,8 +38,9 @@ const CHAMP: Metal = ["#f3e6bf", "#c9a96e", "#7a6232"];
 const STEEL: Metal = ["#f2f2f2", "#aeb4bd", "#5d636e"];
 
 export type Product = {
-  id: string; name: string; tag: string; price: string; rating: string; sold: string;
+  id: string; name: string; tag: string; price: number; desc: string; rating: string; sold: string;
   badge?: string; dial: string; metal: Metal;
+  gallery?: string[]; // عکس‌های واقعی اضافه (مثلاً ["/products/noir-1.webp"])
   image?: string; // مسیر عکس داخل public/ (مثلاً "/products/noir.webp")؛ اگه خالی باشه ساعت SVG نشون داده می‌شه
 };
 
@@ -51,11 +52,45 @@ export const bestsellers = {
   add: "افزودن به سبد",
   currency: "تومان",
   products: [
-    { id: "noir", name: "Noir Classique", tag: "اتوماتیک · رزگلد", price: "۸۶٬۴۰۰٬۰۰۰", rating: "۴٫۹", sold: "۳۴۰ فروش", badge: "پرفروش", dial: "#0d0d0e", metal: ROSE },
-    { id: "verde", name: "Verde Atelier", tag: "اتوماتیک · شامپاین", price: "۱۱۸٬۹۰۰٬۰۰۰", rating: "۴٫۸", sold: "۲۱۰ فروش", badge: "جدید", dial: "#16302a", metal: CHAMP },
-    { id: "bleu", name: "Bleu Minuit", tag: "اتوماتیک · استیل", price: "۱۵۴٬۰۰۰٬۰۰۰", rating: "۴٫۹", sold: "۱۸۰ فروش", dial: "#1b2540", metal: STEEL },
-    { id: "ivoire", name: "Ivoire Doré", tag: "مکانیکی · شامپاین", price: "۱۹۲٬۵۰۰٬۰۰۰", rating: "۴٫۷", sold: "۱۴۰ فروش", dial: "#2b241b", metal: CHAMP },
+    { id: "noir", name: "Noir Classique", tag: "اتوماتیک · رزگلد", price: 86400000, rating: "۴٫۹", sold: "۳۴۰ فروش", badge: "پرفروش", dial: "#0d0d0e", metal: ROSE,
+      desc: "صفحهٔ مشکی با پرداخت سان‌برست، کیس رزگلد و موومنت اتوماتیک ۲۱ جواهر. ساعتی که هم با کت‌وشلوار می‌نشیند و هم با پیراهن ساده." },
+    { id: "verde", name: "Verde Atelier", tag: "اتوماتیک · شامپاین", price: 118900000, rating: "۴٫۸", sold: "۲۱۰ فروش", badge: "جدید", dial: "#16302a", metal: CHAMP,
+      desc: "صفحهٔ سبز جنگلی که زیر نور روز عمق پیدا می‌کند، با کیس شامپاین و شیشهٔ یاقوت کبود ضدخش." },
+    { id: "bleu", name: "Bleu Minuit", tag: "اتوماتیک · استیل", price: 154000000, rating: "۴٫۹", sold: "۱۸۰ فروش", dial: "#1b2540", metal: STEEL,
+      desc: "آبی نیمه‌شب و استیل ضدزنگ؛ طراحی اسپرت-شیک با مقاومت ۱۰۰ متری در برابر آب." },
+    { id: "ivoire", name: "Ivoire Doré", tag: "مکانیکی · شامپاین", price: 192500000, rating: "۴٫۷", sold: "۱۴۰ فروش", dial: "#2b241b", metal: CHAMP,
+      desc: "موومنت مکانیکی کوک‌دستی با صفحهٔ عاجی-قهوه‌ای؛ انتخاب کلکسیونرها و دوستداران سنت ساعت‌سازی." },
   ] as Product[],
+};
+
+export type Strap = { id: string; name: string; kind: "leather" | "metal" | "fabric"; color: string; accent?: string; swatch: string; delta: number };
+
+export const straps: Strap[] = [
+  { id: "black", name: "چرم مشکی", kind: "leather", color: "#1a1411", swatch: "#1a1411", delta: 0 },
+  { id: "cognac", name: "چرم کنیاکی", kind: "leather", color: "#6b3a21", swatch: "#6b3a21", delta: 0 },
+  { id: "forest", name: "چرم سبز جنگلی", kind: "leather", color: "#1f3a2d", swatch: "#1f3a2d", delta: 2000000 },
+  { id: "nato", name: "پارچه‌ای ناتو", kind: "fabric", color: "#243049", accent: "#c9a96e", swatch: "repeating-linear-gradient(90deg,#243049 0 7px,#c9a96e 7px 10px)", delta: 0 },
+  { id: "bracelet", name: "دستبند فلزی", kind: "metal", color: "#aeb4bd", swatch: "linear-gradient(135deg,#f6dcc6,#cf977a 55%,#7a4a38)", delta: 14000000 },
+];
+export const getStrap = (id: string) => straps.find((s) => s.id === id) ?? straps[0];
+export const getProduct = (id: string) => bestsellers.products.find((p) => p.id === id);
+
+export const productPage = {
+  home: "خانه", list: "پرفروش‌ها", strap: "بند", chooseStrap: "انتخاب بند",
+  free: "بدون هزینهٔ اضافه", add: "افزودن به سبد", currency: "تومان",
+  trust: [["۵ سال", "گارانتی معتبر"], ["رایگان", "ارسال سراسری"], ["۷ روز", "ضمانت بازگشت"]],
+  specsTitle: "مشخصات",
+  specs: [
+    ["قطر کیس", "۴۰ میلی‌متر"], ["موومنت", "اتوماتیک ۲۱ جواهر"], ["ذخیرهٔ انرژی", "۴۲ ساعت"],
+    ["ضدآب", "۱۰۰ متر"], ["شیشه", "یاقوت کبود ضدخش"], ["گارانتی", "۵ سال"],
+  ],
+  views: ["نمای کامل", "صفحه", "تاج", "روی مچ"],
+};
+
+export const cartText = {
+  title: "سبد خرید", close: "بستن", empty: "سبد خرید شما خالی است", browse: "مشاهده پرفروش‌ها",
+  subtotal: "جمع کل", shipping: "ارسال", free: "رایگان", checkout: "ادامه و پرداخت",
+  note: "گارانتی ۵ ساله و ضمانت بازگشت ۷ روزه", remove: "حذف", currency: "تومان",
 };
 
 export const story = {
@@ -95,7 +130,7 @@ export const featured = {
   left: "۷۳ عدد باقی مانده",
   leftRatio: 0.365, // سهم باقی‌مانده از ۲۰۰
   primary: { label: "رزرو نسخه من", href: "#" },
-  secondary: { label: "مشاهده جزئیات", href: "#story" },
+  secondary: { label: "مشاهده جزئیات", href: "/#story" },
 };
 
 export type Testimonial = { quote: string; name: string; meta: string; product: string; rating: number; photo?: string };

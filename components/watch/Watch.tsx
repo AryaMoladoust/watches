@@ -1,8 +1,12 @@
 "use client";
 import { useEffect, useId, useRef } from "react";
 import type { Metal } from "@/lib/content";
+import Straps, { type StrapKind } from "./Straps";
 
-type Props = { dial?: string; metal?: Metal; strap?: string; live?: boolean; className?: string };
+type Props = {
+  dial?: string; metal?: Metal; strap?: string; live?: boolean; className?: string;
+  strapKind?: StrapKind; strapAccent?: string; strapId?: string; animateStrap?: boolean; viewBox?: string;
+};
 
 export default function Watch({
   dial = "#0d0d0e",
@@ -10,6 +14,7 @@ export default function Watch({
   strap = "#1a1411",
   live = true,
   className,
+  strapKind = "leather", strapAccent, strapId = "default", animateStrap = false, viewBox = "0 -100 400 600",
 }: Props) {
   const id = useId().replace(/:/g, "");
   const svgRef = useRef<SVGSVGElement>(null);
@@ -48,7 +53,7 @@ export default function Watch({
   const [L, M, D] = metal;
 
   return (
-    <svg ref={svgRef} viewBox="0 -100 400 600" className={className} role="img" aria-label="ساعت AURUM">
+    <svg ref={svgRef} viewBox={viewBox} className={className} role="img" aria-label="ساعت AURUM">
       <defs>
         <linearGradient id={`m${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={L} /><stop offset=".5" stopColor={M} /><stop offset="1" stopColor={D} />
@@ -70,13 +75,7 @@ export default function Watch({
         </linearGradient>
       </defs>
 
-      <rect x="150" y="-100" width="100" height="240" rx="14" fill={`url(#s${id})`} />
-      <rect x="150" y="260" width="100" height="240" rx="14" fill={`url(#s${id})`} />
-      {[162, 238].map((x) => (
-        <g key={x} stroke={L} strokeOpacity=".35" strokeWidth="1" strokeDasharray="4 5">
-          <line x1={x} y1="-60" x2={x} y2="70" /><line x1={x} y1="330" x2={x} y2="460" />
-        </g>
-      ))}
+      <Straps uid={id} kind={strapKind} color={strap} accent={strapAccent} metal={metal} id={strapId} animated={animateStrap} />
 
       <rect x="346" y="184" width="24" height="32" rx="5" fill={`url(#b${id})`} />
       <circle cx="200" cy="200" r="152" fill={`url(#m${id})`} />

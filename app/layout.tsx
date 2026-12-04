@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Vazirmatn, Cormorant_Garamond } from "next/font/google";
 import Providers from "@/components/layout/Providers";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import CartDrawer from "@/components/cart/CartDrawer";
 import "./globals.css";
 
 const fa = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-fa", display: "swap" });
@@ -17,7 +20,14 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" className={`${fa.variable} ${latin.variable}`}>
-      <body><Providers>{children}</Providers></body>
+      <body>
+        <Providers>
+          <Navbar />
+          {children}
+          <Footer />
+          <CartDrawer />
+        </Providers>
+      </body>
     </html>
   );
 }

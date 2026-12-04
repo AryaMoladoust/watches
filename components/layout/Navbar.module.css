@@ -4,7 +4,7 @@
 .links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
 .links a{transition:color .2s ease}
 .end{display:flex;align-items:center;gap:10px}
-.cart{font-size:14px;padding:9px 20px;border:1px solid var(--line);border-radius:999px;transition:border-color .2s ease,color .2s ease,transform .16s var(--ease)}
+.cart{font:inherit;color:inherit;background:none;cursor:pointer;font-size:14px;padding:9px 20px;border:1px solid var(--line);border-radius:999px;transition:border-color .2s ease,color .2s ease,transform .16s var(--ease)}
 .cart:active,.burger:active{transform:scale(.96)}
 @media(hover:hover) and (pointer:fine){
  .links a:hover{color:var(--cream)}
@@ -28,3 +28,5 @@
  .logo{font-size:22px}
  .cart{padding:0 14px;height:44px;display:inline-flex;align-items:center;font-size:13px}
 }
+
+.count{display:inline-block;font-weight:600;color:var(--gold)}

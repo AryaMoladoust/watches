@@ -20,3 +20,9 @@
 
 ## اگه ارور webpack دیدی
     npm run clean   (یا پوشهٔ .next رو پاک کن) و دوباره npm run dev
+
+## صفحهٔ محصول و سبد
+- مسیر: `/products/noir` و … (هر `id` در `lib/content.ts`)
+- بندها: `straps` در `lib/content.ts` (نوع: leather / metal / fabric، رنگ، تفاوت قیمت)
+- سبد در `components/cart` (localStorage با کلید `aurum-cart-v1`)؛ روی موبایل باتم‌شیت قابل‌درگ، روی دسکتاپ کشوی کناری
+- عکس واقعی گالری: `gallery: ["/products/noir-1.webp"]` روی محصول
