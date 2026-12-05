@@ -5,7 +5,7 @@ import Watch from "@/components/watch/Watch";
 import { useCart } from "@/components/cart/CartProvider";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { getStrap, productPage as t, straps, type Product } from "@/lib/content";
-import { ease, MOBILE_QUERY } from "@/lib/motion";
+import { ease, COMPACT_QUERY } from "@/lib/motion";
 import Price from "./Price";
 import StrapPicker from "./StrapPicker";
 import ProductDetails from "./ProductDetails";
@@ -15,7 +15,7 @@ export default function ProductView({ product }: { product: Product }) {
   const [strapId, setStrapId] = useState(straps[0].id);
   const strap = getStrap(strapId);
   const { add } = useCart();
-  const mobile = useMediaQuery(MOBILE_QUERY);
+  const mobile = useMediaQuery(COMPACT_QUERY);
   const price = product.price + strap.delta;
   const addToCart = () => add({ productId: product.id, strapId: strap.id });
 
@@ -49,13 +49,16 @@ export default function ProductView({ product }: { product: Product }) {
         <div className={s.pin}>
           <motion.div className={s.bg} style={{ x: bgX, opacity: bgO }} aria-hidden>{product.name.split(" ")[0]}</motion.div>
 
-          {/* فاز ۱: تیتر وسط */}
+          {/* فاز ۱: اسم و قیمت کنار ساعت (راست)، مشخصات کنار ساعت (چپ) */}
           <motion.div className={s.title} style={{ opacity: t0, y: t0y }} aria-hidden>
             {product.badge && <span className={s.badge}>{product.badge}</span>}
             <p className={s.name}>{product.name}</p>
             <p className={s.tag}>{product.tag}</p>
             <p className={s.titlePrice}><Price value={price} /> <small>{t.currency}</small></p>
           </motion.div>
+          <motion.ul className={s.specsL} style={{ opacity: t0, y: t0y }} aria-hidden>
+            {t.specs.slice(0, 3).map(([label, value]) => (<li key={label}><strong>{value}</strong><span>{label}</span></li>))}
+          </motion.ul>
 
           {/* ساعت */}
           <div className={s.watchPos}>

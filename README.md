@@ -26,3 +26,7 @@
 - بندها: `straps` در `lib/content.ts` (نوع: leather / metal / fabric، رنگ، تفاوت قیمت)
 - سبد در `components/cart` (localStorage با کلید `aurum-cart-v1`)؛ روی موبایل باتم‌شیت قابل‌درگ، روی دسکتاپ کشوی کناری
 - عکس‌های محصول: `gallery: [...]` روی هر محصول؛ پیش‌فرض: `productPage.photos` (لینک Pexels موقت)
+
+## پرداخت
+- مسیر `/checkout` (از دکمهٔ «ادامه و پرداخت» سبد)؛ اعتبارسنجی سمت کلاینت، ثبت سفارش *نمایشی* است و درگاه واقعی ندارد.
+- گزینه‌های ارسال/پرداخت: `shippingOptions` و `paymentOptions` در `lib/content.ts`

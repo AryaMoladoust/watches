@@ -1,0 +1,11 @@
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:#0b0908;color:var(--cream);font:inherit;font-size:16px;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.field textarea{padding:14px 16px;min-height:104px;resize:vertical;line-height:1.8}
+.field select{appearance:none;-webkit-appearance:none;padding-inline-end:42px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a59b8c' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 16px center}
+.field input::placeholder,.field textarea::placeholder{color:rgba(165,155,140,.5)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,185,138,.16)}
+.field [aria-invalid="true"]{border-color:#d9776a}
+.err{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .2s var(--ease),opacity .2s ease}
+.err[data-on="true"]{grid-template-rows:1fr;opacity:1}
+.err p{overflow:hidden;font-size:12.5px;color:#e58c7f;min-height:0}

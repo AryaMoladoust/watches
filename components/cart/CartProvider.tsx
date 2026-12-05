@@ -8,7 +8,7 @@ const STORAGE = "aurum-cart-v1";
 const MAX_QTY = 5;
 
 type Ctx = {
-  lines: CartLine[]; open: boolean; count: number;
+  lines: CartLine[]; open: boolean; count: number; ready: boolean; clear: () => void;
   add: (l: Omit<CartLine, "qty">) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
@@ -48,12 +48,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       : prev.map((x) => (lineKey(x) === key ? { ...x, qty: Math.min(MAX_QTY, qty) } : x)));
   }, []);
   const remove = useCallback((key: string) => setLines((p) => p.filter((x) => lineKey(x) !== key)), []);
+  const clear = useCallback(() => setLines([]), []);
   const openCart = useCallback(() => setOpen(true), []);
   const closeCart = useCallback(() => setOpen(false), []);
 
   const value = useMemo<Ctx>(() => ({
-    lines, open, count: lines.reduce((a, l) => a + l.qty, 0), add, setQty, remove, openCart, closeCart,
-  }), [lines, open, add, setQty, remove, openCart, closeCart]);
+    lines, open, ready, clear, count: lines.reduce((a, l) => a + l.qty, 0), add, setQty, remove, openCart, closeCart,
+  }), [lines, open, ready, clear, add, setQty, remove, openCart, closeCart]);
 
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>;
 }

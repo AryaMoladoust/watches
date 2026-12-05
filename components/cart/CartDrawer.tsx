@@ -158,7 +158,7 @@ export default function CartDrawer() {
                     <div><dt>{t.shipping}</dt><dd>{t.free}</dd></div>
                     <div className={s.total}><dt>{t.subtotal}</dt><dd>{toman(subtotal)} <small>{t.currency}</small></dd></div>
                   </dl>
-                  <button className={s.checkout}>{t.checkout}</button>
+                  <Link href="/checkout" onClick={closeCart} className={s.checkout}>{t.checkout}</Link>
                   <p>{t.note}</p>
                 </div>
               )}

@@ -32,7 +32,7 @@
 .foot dl div{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
 .foot .total{color:var(--cream);font-size:17px;font-weight:700}
 .foot .total dd small{font-size:12px;font-weight:400;color:var(--muted)}
-.checkout{width:100%;min-height:56px;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:16px;color:#1a120c;cursor:pointer;background:linear-gradient(120deg,#f6dcc6,#d8b98a 55%,#e0a98c);transition:transform .16s var(--ease)}
+.checkout{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:16px;color:#1a120c;cursor:pointer;background:linear-gradient(120deg,#f6dcc6,#d8b98a 55%,#e0a98c);transition:transform .16s var(--ease)}
 .checkout:active{transform:scale(.97)}
 .foot p{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
 @media(hover:hover) and (pointer:fine){.rm:hover{color:var(--cream)}.close:hover{border-color:var(--gold)}}
