@@ -5,7 +5,7 @@
 .like:active{transform:scale(.92)}
 .like svg{fill:none;stroke:var(--cream);stroke-width:1.6;transition:fill .2s ease,stroke .2s ease}
 .liked svg{fill:var(--rose);stroke:var(--rose)}
-.art{position:relative;height:clamp(220px,28vw,300px);display:grid;place-items:center;margin-block:6px}
+.art{position:relative;height:clamp(220px,28vw,300px);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;margin-block:6px}
 .art svg{height:100%;filter:drop-shadow(0 24px 24px rgba(0,0,0,.6));transition:transform .8s var(--ease)}
 .info{padding-top:16px;border-top:1px solid var(--line)}
 .info h3{font-family:var(--font-latin),serif;font-size:24px;font-weight:500;letter-spacing:.03em;direction:ltr;text-align:right}

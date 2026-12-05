@@ -1,0 +1,38 @@
+import Link from "next/link";
+import Reveal from "@/components/ui/Reveal";
+import Carousel from "@/components/ui/Carousel";
+import ImageSlot from "@/components/ui/ImageSlot";
+import Watch from "@/components/watch/Watch";
+import { bestsellers, productPage as t, type Product } from "@/lib/content";
+import { toman } from "@/lib/format";
+import s from "./ProductDetails.module.css";
+
+export default function ProductDetails({ product }: { product: Product }) {
+  const photos = product.gallery?.length ? product.gallery : t.photos;
+  const others = bestsellers.products.filter((p) => p.id !== product.id).slice(0, 3);
+
+  return (
+    <section className={s.details}>
+      <Reveal className={s.specs}>
+        <h2 className="title">{t.specsTitle}</h2>
+        <dl>{t.specs.map(([a, b]) => (<div key={a}><dt>{a}</dt><dd>{b}</dd></div>))}</dl>
+      </Reveal>
+
+      <Reveal className={s.block}><h2 className={s.h2}>{t.photosTitle}</h2></Reveal>
+      <Carousel className={s.photos} label={t.photosTitle}>
+        {photos.map((src, i) => (<ImageSlot key={i} src={src} alt={`${product.name} ${i + 1}`} ratio="4/5" />))}
+      </Carousel>
+
+      <Reveal className={s.block}><h2 className={s.h2}>{t.othersTitle}</h2></Reveal>
+      <Carousel className={s.others} label={t.othersTitle}>
+        {others.map((o) => (
+          <Link key={o.id} href={`/products/${o.id}`} className={s.card}>
+            <span className={s.art}><Watch live={false} dial={o.dial} metal={o.metal} /></span>
+            <b>{o.name}</b>
+            <small>{toman(o.price)} {t.currency}</small>
+          </Link>
+        ))}
+      </Carousel>
+    </section>
+  );
+}

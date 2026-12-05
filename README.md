@@ -25,4 +25,4 @@
 - مسیر: `/products/noir` و … (هر `id` در `lib/content.ts`)
 - بندها: `straps` در `lib/content.ts` (نوع: leather / metal / fabric، رنگ، تفاوت قیمت)
 - سبد در `components/cart` (localStorage با کلید `aurum-cart-v1`)؛ روی موبایل باتم‌شیت قابل‌درگ، روی دسکتاپ کشوی کناری
-- عکس واقعی گالری: `gallery: ["/products/noir-1.webp"]` روی محصول
+- عکس‌های محصول: `gallery: [...]` روی هر محصول؛ پیش‌فرض: `productPage.photos` (لینک Pexels موقت)
