@@ -15,7 +15,7 @@ export default function ProductView({ product }: { product: Product }) {
   const [strapId, setStrapId] = useState(straps[0].id);
   const strap = getStrap(strapId);
   const { add } = useCart();
-  const mobile = useMediaQuery(COMPACT_QUERY);
+  const compact = useMediaQuery(COMPACT_QUERY);
   const price = product.price + strap.delta;
   const addToCart = () => add({ productId: product.id, strapId: strap.id });
 
@@ -23,14 +23,14 @@ export default function ProductView({ product }: { product: Product }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.3 });
 
-  // ساعت: از مرکز → گوشه (دسکتاپ: چپ، موبایل: بالا-چپ)
-  const scale = useTransform(p, [0, 0.7], [1, mobile ? 0.42 : 0.74]);
-  const x = useTransform(p, [0, 0.7], ["0vw", mobile ? "-29vw" : "-27vw"]);
-  const y = useTransform(p, [0, 0.7], ["0svh", mobile ? "-22svh" : "0svh"]);
-  const rot = useTransform(p, [0, 0.7], [0, mobile ? -6 : -8]);
-  // رنگ‌ها (بند): دسکتاپ زیر ساعت، موبایل بین هدر و توضیحات
-  const dockX = useTransform(p, [0, 0.7], ["0vw", mobile ? "0vw" : "-27vw"]);
-  const dockY = useTransform(p, [0, 0.7], ["0svh", mobile ? "-37svh" : "0svh"]);
+  // ساعت: از مرکز → گوشه (دسکتاپ: چپ، فشرده: بالا-چپ)
+  const scale = useTransform(p, [0, 0.7], [1, compact ? 0.42 : 0.74]);
+  const x = useTransform(p, [0, 0.7], ["0vw", compact ? "-29vw" : "-27vw"]);
+  const y = useTransform(p, [0, 0.7], ["0svh", compact ? "-23svh" : "0svh"]);
+  const rot = useTransform(p, [0, 0.7], [0, compact ? -6 : -8]);
+  // رنگ‌ها (بند)
+  const dockX = useTransform(p, [0, 0.7], ["0vw", compact ? "0vw" : "-27vw"]);
+  const dockY = useTransform(p, [0, 0.7], ["0svh", compact ? "-30svh" : "0svh"]);
   // متن‌ها
   const bgX = useTransform(p, [0, 1], ["6%", "-10%"]);
   const bgO = useTransform(p, [0.2, 0.8], [1, 0.35]);
@@ -48,16 +48,13 @@ export default function ProductView({ product }: { product: Product }) {
         <div className={s.pin}>
           <motion.div className={s.bg} style={{ x: bgX, opacity: bgO }} aria-hidden>{product.name.split(" ")[0]}</motion.div>
 
-          {/* فاز ۱: اسم و قیمت کنار ساعت (راست)، مشخصات کنار ساعت (چپ) */}
+          {/* فاز ۱: تیتر بالا و وسط؛ ساعت عمداً پایین‌تر قرار می‌گیرد تا قیمت روی بند باشد، نه روی شیشه */}
           <motion.div className={s.title} style={{ opacity: t0, y: t0y }} aria-hidden>
             {product.badge && <span className={s.badge}>{product.badge}</span>}
             <p className={s.name}>{product.name}</p>
             <p className={s.tag}>{product.tag}</p>
             <p className={s.titlePrice}><Price value={price} /> <small>{t.currency}</small></p>
           </motion.div>
-          <motion.ul className={s.specsL} style={{ opacity: t0, y: t0y }} aria-hidden>
-            {t.specs.slice(0, 3).map(([label, value]) => (<li key={label}><strong>{value}</strong><span>{label}</span></li>))}
-          </motion.ul>
 
           {/* ساعت */}
           <div className={s.watchPos}>
@@ -72,12 +69,16 @@ export default function ProductView({ product }: { product: Product }) {
             </motion.div>
           </div>
 
-          {/* رنگ‌ها / انتخاب بند */}
+          {/* رنگ‌ها / انتخاب بند (+ دکمهٔ خرید در حالت فشرده) */}
           <div className={s.dockPos}>
             <motion.div style={{ x: dockX, y: dockY }}>
               <motion.div className={s.dock} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease, delay: 0.25 }}>
                 <StrapPicker value={strap} onChange={setStrapId} />
+                <button className={`${s.cta} ${s.dockCta}`} onClick={addToCart}>
+                  <span>{t.add}</span>
+                  <span className={s.ctaPrice}><Price value={price} /> <small>{t.currency}</small></span>
+                </button>
               </motion.div>
             </motion.div>
           </div>
@@ -98,16 +99,10 @@ export default function ProductView({ product }: { product: Product }) {
               </ul>
             </motion.div>
           </motion.div>
-
         </div>
       </section>
 
       <ProductDetails product={product} />
-
-      <div className={s.bar}>
-        <div><small>{strap.name}</small><b><Price value={price} /> <i>{t.currency}</i></b></div>
-        <button className={s.cta} onClick={addToCart}>{t.add}</button>
-      </div>
     </>
   );
 }

@@ -1,0 +1,30 @@
+.page{padding:calc(100px + env(safe-area-inset-top)) var(--gutter) 100px;min-height:100vh;background:radial-gradient(60% 40% at 15% 0%,rgba(216,185,138,.07),transparent 70%),var(--bg)}
+.head{max-width:40em;margin-bottom:clamp(28px,5vw,56px)}
+.lead{margin-top:18px;color:var(--muted);line-height:2;font-size:clamp(15px,1.2vw,17px)}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid li{display:flex}
+.fill{width:100%;display:flex}
+.card,.box{display:flex;align-items:center;gap:16px;width:100%;padding:20px 22px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(120% 80% at 50% 0%,rgba(216,185,138,.07),transparent 60%),#0f0c0b}
+.card{transition:border-color .2s ease,transform .16s var(--ease)}
+.card:active{transform:scale(.98)}
+.ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(216,185,138,.3);color:var(--gold)}
+.txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.txt small,.box small{font-size:12.5px;color:var(--muted)}
+.txt b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.box p{margin-top:2px;font-size:15px;line-height:1.8}
+.faq{margin-top:clamp(56px,8vw,100px);max-width:50em}
+.h2{font-size:clamp(24px,2.6vw,36px);font-weight:700;margin-bottom:20px}
+.q{border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 2px;font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+.q summary::-webkit-details-marker{display:none}
+.q summary svg{flex:none;color:var(--gold);transition:transform .25s var(--ease)}
+.q[open] summary svg{transform:rotate(180deg)}
+.q p{padding:0 2px 20px;color:var(--muted);line-height:2;font-size:15px}
+@media(hover:hover) and (pointer:fine){.card:hover{border-color:rgba(216,185,138,.5)}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+ .page{padding-top:calc(84px + env(safe-area-inset-top));padding-bottom:140px}
+ .grid,.info{grid-template-columns:1fr}
+}

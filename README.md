@@ -24,6 +24,8 @@ npm run clean      # پاک کردن کش .next
 | `/` | صفحهٔ اصلی |
 | `/products/[slug]` | صفحهٔ محصول (`noir`, `verde`, `bleu`, `ivoire`) |
 | `/checkout` | تکمیل سفارش |
+| `/terms` · `/privacy` | قوانین و مقررات · حریم خصوصی |
+| `/contact` | تماس با ما و پرسش‌های متداول |
 
 ## ساختار پوشه‌ها (خلاصه)
 ```
@@ -31,7 +33,8 @@ app/                 layout، مسیرها، globals.css
 components/
   cart/              CartProvider، CartDrawer (باتم‌شیت موبایل / کشوی دسکتاپ)
   checkout/          فرم پرداخت، خلاصهٔ سفارش
-  layout/            Navbar، Footer، Providers، SmoothScroll
+  layout/            Navbar، MobileNav (نوار پایین شیشه‌ای)، Footer، Providers، SmoothScroll
+  legal/ contact/    صفحه‌های قوانین/حریم خصوصی و تماس
   product/           صحنهٔ اسکرولی محصول، انتخاب بند، جزئیات
   sections/          Hero، TrustBar، Bestsellers، FeaturedBanner، Story، Testimonials
   ui/                Button، Eyebrow، Reveal، Carousel، CountUp، Countdown، Field، ImageSlot

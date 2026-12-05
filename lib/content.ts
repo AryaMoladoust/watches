@@ -7,7 +7,7 @@ export const navLinks = [
   { label: "پرفروش‌ها", href: "/#bestsellers" },
   { label: "نسخه محدود", href: "/#featured" },
   { label: "داستان ما", href: "/#story" },
-  { label: "تماس", href: "#footer" },
+  { label: "تماس", href: "/contact" },
 ];
 
 export const hero = {
@@ -155,10 +155,48 @@ export const testimonials = {
   ] as Testimonial[],
 };
 
+export const legalLinks = [
+  { label: "قوانین و مقررات", href: "/terms" },
+  { label: "حریم خصوصی", href: "/privacy" },
+];
+
+export const mobileNavText = { home: "خانه", cart: "سبد خرید", menu: "منو", close: "بستن", call: "تماس تلفنی", chat: "واتساپ" };
+
+// REPLACE: اطلاعات زیر نمونه است؛ قبل از انتشار با اطلاعات واقعی کسب‌وکار جایگزین شود (docs/DEPLOYMENT.md)
+export const business = {
+  hours: "همه روزه ۱۰ تا ۲۰ · جمعه‌ها ۱۲ تا ۱۸",
+  address: "تهران، خیابان ولیعصر، پلاک ۰۰۰",
+  phone: { label: "۰۲۱-۰۰۰۰۰۰۰۰", href: "tel:+982100000000" },
+  whatsapp: { label: "واتساپ", href: "https://wa.me/98900000000" },
+  telegram: { label: "تلگرام", href: "https://t.me/aurum_watches" },
+  instagram: { label: "اینستاگرام", href: "https://instagram.com/aurum.watches" },
+  email: { label: "info@aurum.example", href: "mailto:info@aurum.example" },
+};
+
+export const contactText = {
+  title: "با ما در تماس باشید",
+  lead: "برای انتخاب ساعت، پیگیری سفارش یا گارانتی، از هر راهی که راحت‌ترید پیام بدهید.",
+  address: "نشانی", hours: "ساعت پاسخگویی", faqTitle: "پرسش‌های متداول",
+};
+
+export const faq = [
+  { q: "ارسال چقدر طول می‌کشد؟", a: "با پست پیشتاز ۳ تا ۵ روز کاری و با پیک اکسپرس روز بعد (فقط تهران و کرج). کد رهگیری پس از ارسال پیامک می‌شود." },
+  { q: "ساعت‌ها اصل هستند؟", a: "بله. همهٔ ساعت‌ها با کارت گارانتی ۵ ساله و فاکتور رسمی تحویل می‌شوند." },
+  { q: "اگر پسند نکردم چه می‌شود؟", a: "تا ۷ روز پس از تحویل می‌توانید کالای سالم و استفاده‌نشده را با بسته‌بندی اصلی مرجوع کنید." },
+  { q: "می‌توانم بند ساعت را بعداً عوض کنم؟", a: "بله. هنگام خرید بند را انتخاب می‌کنید و بعد از خرید هم برای تعویض یا خرید بند اضافه با پشتیبانی هماهنگ کنید." },
+  { q: "چه روش‌هایی برای پرداخت دارید؟", a: "پرداخت آنلاین از طریق درگاه بانکی و کارت‌به‌کارت." },
+];
+
 export const footer = {
   blurb: "ساعت‌های منتخب، اصل و ماندگار.",
-  links: ["پرسش‌های متداول", "گارانتی", "ارسال و بازگشت", "تماس با ما"],
-  social: ["اینستاگرام", "تلگرام", "واتساپ"],
+  links: [
+    { label: "پرسش‌های متداول", href: "/contact#faq" },
+    { label: "گارانتی و اصالت", href: "/terms#warranty" },
+    { label: "ارسال و بازگشت", href: "/terms#shipping" },
+    { label: "قوانین و مقررات", href: "/terms" },
+    { label: "حریم خصوصی", href: "/privacy" },
+    { label: "تماس با ما", href: "/contact" },
+  ],
   copy: "© ۲۰۲۷ AURUM. تمامی حقوق محفوظ است.",
 };
 

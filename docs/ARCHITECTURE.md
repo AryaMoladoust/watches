@@ -11,7 +11,12 @@ lib/content.ts  ──►  کامپوننت‌ها   (محصولات، بنده�
 CartProvider    ──►  localStorage("aurum-cart-v1")   فقط { productId, strapId, qty }
 ```
 قیمت هر خط از روی `content.ts` محاسبه می‌شود: `(price + strap.delta) × qty`.
+- صفحهٔ محصول: عنوان بالا-وسط، ساعت پایین‌تر (مرکز ≈ ۵۳٪ ارتفاع)، تا قیمت هرگز روی شیشه نیفتد؛ اندازهٔ فونت نام با `min(4.2vw, 7svh)` محدود می‌شود.
 **جریان هدف** (پس از اتصال دیتابیس): `MongoDB → API/Server Components → UI`؛ سرور قیمت را بازمحاسبه می‌کند (`docs/DATABASE.md`، `docs/API.md`).
+
+## ناوبری و صفحه‌های ثابت
+- `Navbar` (بالا): دسکتاپ لینک‌ها + سبد؛ موبایل فقط لوگو. `MobileNav` (پایین، ≤860): خانه/سبد/منو.
+- `/terms`، `/privacy` با `LegalPage` و داده در `lib/legal.ts`؛ `/contact` با `ContactView` و داده در `lib/content.ts` (`business`, `faq`).
 
 ## اسکرول‌سین‌ها
 - Hero و صفحهٔ محصول: بخش بلند + `position:sticky` داخلی + `useScroll({target, offset})` + `useSpring` + `useTransform`.
