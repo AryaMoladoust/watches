@@ -120,6 +120,7 @@ export default function CheckoutView() {
     );
   }
 
+  // LAUNCH-BLOCKER: ثبت سفارش فعلاً فقط شبیه‌سازی است؛ قبل از انتشار باید به API و درگاه پرداخت واقعی وصل شود (docs/DEPLOYMENT.md)
   const pending = status === "pending";
   const submitBtn = (cls: string) => (
     <button type="submit" form="checkout-form" className={cls} disabled={pending}>
@@ -200,7 +201,6 @@ export default function CheckoutView() {
             <div className={s.sumInner}>
               <OrderSummary rows={rows} subtotal={subtotal} shipping={shipOpt.price} total={total} />
               {submitBtn(`${s.submit} ${s.submitDesk}`)}
-              <p className={s.demo}>{t.demo}</p>
             </div>
           </div>
         </aside>

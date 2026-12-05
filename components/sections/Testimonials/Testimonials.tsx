@@ -28,7 +28,9 @@ export default function Testimonials() {
             <span className={s.mark} aria-hidden>“</span>
             <p className={s.quote}>{t.quote}</p>
             <div className={s.who}>
-              <ImageSlot src={t.photo} alt={t.name} ratio="1/1" className={s.avatar} />
+              {t.photo
+                ? <ImageSlot src={t.photo} alt={t.name} ratio="1/1" className={s.avatar} />
+                : <span className={s.avatar} aria-hidden>{t.name.trim()[0]}</span>}
               <div>
                 <h3>{t.name}</h3>
                 <p>{t.meta} · {t.product}</p>

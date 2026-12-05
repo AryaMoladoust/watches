@@ -28,7 +28,6 @@ export default function Hero() {
   const a2 = useTransform(p, [0.45, 0.68], [0, 1]);
   const a2y = useTransform(p, [0.45, 0.68], [60, 0]);
   const trustO = useTransform(p, [0, 0.18], [1, 0]);
-  const hintO = useTransform(p, [0, 0.06], [1, 0]);
 
   // تیلت فقط با ماوس
   const mx = useMotionValue(0);
@@ -100,7 +99,6 @@ export default function Hero() {
           transition={{ duration: 1, ease, delay: 1.4 }}>
           <TrustBar />
         </motion.div>
-        <motion.div className={s.hint} style={{ opacity: hintO }}><i />اسکرول کنید</motion.div>
       </div>
     </section>
   );

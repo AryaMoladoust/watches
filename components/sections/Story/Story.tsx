@@ -27,9 +27,11 @@ export default function Story() {
             <p className={s.lead}>{c.lead}</p>
           </Reveal>
 
-          <Reveal delay={0.1} className={s.photo}>
-            <ImageSlot ratio="16/10" alt="کارگاه AURUM" label="جای عکس کارگاه" />
-          </Reveal>
+          {c.photo && (
+            <Reveal delay={0.1} className={s.photo}>
+              <ImageSlot src={c.photo} ratio="16/10" alt="کارگاه AURUM" />
+            </Reveal>
+          )}
 
           <ol className={s.chapters}>
             {c.chapters.map(([n, t, d], i) => (

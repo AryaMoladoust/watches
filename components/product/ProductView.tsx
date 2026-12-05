@@ -41,7 +41,6 @@ export default function ProductView({ product }: { product: Product }) {
   const i2 = useTransform(p, [0.52, 0.8], [0, 1]);
   const i2y = useTransform(p, [0.52, 0.8], [36, 0]);
   const clickable = useTransform(p, (v) => (v > 0.45 ? "auto" : "none"));
-  const hint = useTransform(p, [0, 0.06], [1, 0]);
 
   return (
     <>
@@ -100,7 +99,6 @@ export default function ProductView({ product }: { product: Product }) {
             </motion.div>
           </motion.div>
 
-          <motion.p className={s.hint} style={{ opacity: hint }}><i />{t.scroll}</motion.p>
         </div>
       </section>
 

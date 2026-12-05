@@ -1,32 +1,56 @@
-# AURUM — Next.js 14 + Framer Motion + Lenis
+# AURUM — فروشگاه و معرفی برند ساعت
 
-    npm install
-    npm run dev
+وب‌سایت فارسی (RTL) و موبایل‌محور برای یک مجموعهٔ ساعت‌فروشی: صفحهٔ اصلی با هیرو اسکرولی، پرفروش‌ها، نسخهٔ محدود، داستان برند، نظرات مشتریان، صفحهٔ محصول با تعویض بند، سبد خرید کشویی و صفحهٔ پرداخت.
 
-## ساختار
-- `lib/content.ts`   همهٔ متن‌ها، قیمت‌ها و محصولات (فقط اینجا ویرایش کن)
-- `lib/motion.ts`    ease و تنظیمات مشترک انیمیشن
-- `hooks/`           هوک‌های مشترک
-- `components/ui`    اجزای کوچک قابل‌استفادهٔ مجدد (Button, Eyebrow, Reveal, CountUp)
-- `components/layout` Navbar, Footer, Providers, SmoothScroll
-- `components/watch` ساعت SVG (props: dial, metal, strap, live)
-- `components/sections/*` هر سکشن یک پوشه با CSS Module خودش
-- `app/globals.css`  توکن‌های رنگ/فاصله و استایل پایه
+## پشتهٔ فنی
+- Next.js 14 (App Router) + TypeScript
+- Framer Motion (انیمیشن و اسکرول‌سین‌ها) + Lenis (اسکرول نرم دسکتاپ)
+- CSS Modules + توکن‌های سراسری در `app/globals.css` (بدون Tailwind)
+- فونت‌ها: Vazirmatn (فارسی) و Cormorant Garamond (لاتین) از `next/font`
+- دیتابیس هدف: **MongoDB** (طراحی و اسکریپت‌ها آماده است؛ اتصال هنوز انجام نشده) → `docs/DATABASE.md`
 
-## عکس‌ها
-- عکس محصول: فایل رو توی `public/products/` بذار و در `lib/content.ts` فیلد `image: "/products/noir.webp"` رو به محصول اضافه کن.
-- عکس مشتری: فیلد `photo` در `testimonials.items`.
-- عکس کارگاه: کامپوننت `ImageSlot` در `Story.tsx` (پراپ `src`).
+## شروع سریع
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run clean      # پاک کردن کش .next
+```
+اگر بعد از جابه‌جایی فایل‌ها خطای webpack دیدید: سرور را ببندید، `npm run clean` و دوباره `npm run dev`.
 
-## اگه ارور webpack دیدی
-    npm run clean   (یا پوشهٔ .next رو پاک کن) و دوباره npm run dev
+## مسیرها
+| مسیر | توضیح |
+|---|---|
+| `/` | صفحهٔ اصلی |
+| `/products/[slug]` | صفحهٔ محصول (`noir`, `verde`, `bleu`, `ivoire`) |
+| `/checkout` | تکمیل سفارش |
 
-## صفحهٔ محصول و سبد
-- مسیر: `/products/noir` و … (هر `id` در `lib/content.ts`)
-- بندها: `straps` در `lib/content.ts` (نوع: leather / metal / fabric، رنگ، تفاوت قیمت)
-- سبد در `components/cart` (localStorage با کلید `aurum-cart-v1`)؛ روی موبایل باتم‌شیت قابل‌درگ، روی دسکتاپ کشوی کناری
-- عکس‌های محصول: `gallery: [...]` روی هر محصول؛ پیش‌فرض: `productPage.photos` (لینک Pexels موقت)
+## ساختار پوشه‌ها (خلاصه)
+```
+app/                 layout، مسیرها، globals.css
+components/
+  cart/              CartProvider، CartDrawer (باتم‌شیت موبایل / کشوی دسکتاپ)
+  checkout/          فرم پرداخت، خلاصهٔ سفارش
+  layout/            Navbar، Footer، Providers، SmoothScroll
+  product/           صحنهٔ اسکرولی محصول، انتخاب بند، جزئیات
+  sections/          Hero، TrustBar، Bestsellers، FeaturedBanner، Story، Testimonials
+  ui/                Button، Eyebrow، Reveal، Carousel، CountUp، Countdown، Field، ImageSlot
+  watch/             ساعت SVG (Watch) و بندها (Straps)
+hooks/  lib/         useMediaQuery، content.ts، format.ts، motion.ts، provinces.ts
+db/                  اسکریپت‌های ساخت و seed در MongoDB
+docs/                مستندات
+```
 
-## پرداخت
-- مسیر `/checkout` (از دکمهٔ «ادامه و پرداخت» سبد)؛ اعتبارسنجی سمت کلاینت، ثبت سفارش *نمایشی* است و درگاه واقعی ندارد.
-- گزینه‌های ارسال/پرداخت: `shippingOptions` و `paymentOptions` در `lib/content.ts`
+## وضعیت پروژه
+آماده: UI کامل، سبد خرید (localStorage)، فرم پرداخت با اعتبارسنجی، تعویض بند با انیمیشن، نسخهٔ موبایل.
+**هنوز آماده نیست (برای انتشار تجاری لازم است):** API و اتصال MongoDB، درگاه پرداخت واقعی، ورود کاربر، پنل مدیریت، عکس‌های واقعی محصول، آمار و نظرات واقعی.
+جزئیات: `docs/DEPLOYMENT.md` (چک‌لیست انتشار).
+
+## مستندات
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) معماری و جریان داده
+- [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md) توکن‌ها، انیمیشن، قواعد UI
+- [`docs/CONTENT.md`](docs/CONTENT.md) ویرایش محتوا، محصول، عکس
+- [`docs/DATABASE.md`](docs/DATABASE.md) طراحی MongoDB
+- [`docs/API.md`](docs/API.md) قرارداد API (برنامه‌ریزی‌شده)
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) استقرار و چک‌لیست انتشار
+- [`CONTRIBUTING.md`](CONTRIBUTING.md)، [`CHANGELOG.md`](CHANGELOG.md)، [`SECURITY.md`](SECURITY.md)، [`CLAUDE.md`](CLAUDE.md)
