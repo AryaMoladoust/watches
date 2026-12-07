@@ -76,6 +76,17 @@ ensure("reviews", {
   },
 });
 
+ensure("media", {
+  bsonType: "object",
+  required: ["key", "status"],
+  properties: {
+    key: { bsonType: "string", pattern: "^[a-z0-9.-]+$" },   // مثل product.noir.gallery.1
+    url: str, alt: str, ratio: str,
+    status: { enum: ["empty", "filled"] },
+    updatedAt: { bsonType: "date" }, updatedBy: str,
+  },
+});
+
 d.createCollection("counters", {}); // ignore if exists
 // ایندکس‌ها
 d.products.createIndex({ slug: 1 }, { unique: true });
@@ -85,4 +96,5 @@ d.orders.createIndex({ orderNumber: 1 }, { unique: true });
 d.orders.createIndex({ "customer.phone": 1, createdAt: -1 });
 d.orders.createIndex({ status: 1, createdAt: -1 });
 d.reviews.createIndex({ productId: 1, status: 1, createdAt: -1 });
+d.media.createIndex({ key: 1 }, { unique: true });
 print("AURUM database initialised: " + d.getName());

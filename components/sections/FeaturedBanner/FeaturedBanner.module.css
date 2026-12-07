@@ -1,4 +1,4 @@
-.section{padding:clamp(40px,8vw,110px) var(--gutter);background:var(--bg2)}
+.section{padding:clamp(32px,6vw,80px) var(--gutter);background:var(--bg2)}
 .card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(24px,4vw,64px);min-height:clamp(600px,54vw,760px);padding:clamp(28px,5vw,80px);border:1px solid rgba(216,185,138,.22);border-radius:40px;
  background:radial-gradient(70% 90% at 85% 50%,rgba(224,169,140,.2),transparent 70%),radial-gradient(60% 60% at 0% 0%,rgba(216,185,138,.1),transparent 60%),#0b0908}
 .backdrop{position:absolute;inset-inline:0;top:50%;translate:0 -50%;z-index:-1;text-align:center;direction:ltr;font-family:var(--font-latin),serif;font-size:clamp(120px,22vw,340px);line-height:1;letter-spacing:.06em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(216,185,138,.1);pointer-events:none;user-select:none}

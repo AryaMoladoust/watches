@@ -3,6 +3,7 @@ import TrustBar from "@/components/sections/TrustBar/TrustBar";
 import Bestsellers from "@/components/sections/Bestsellers/Bestsellers";
 import FeaturedBanner from "@/components/sections/FeaturedBanner/FeaturedBanner";
 import Story from "@/components/sections/Story/Story";
+import Lookbook from "@/components/sections/Lookbook/Lookbook";
 import Testimonials from "@/components/sections/Testimonials/Testimonials";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <Bestsellers />
         <FeaturedBanner />
         <Story />
+        <Lookbook />
         <Testimonials />
       </main>
     </>

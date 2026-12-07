@@ -28,6 +28,7 @@ export default function Hero() {
   const a2 = useTransform(p, [0.45, 0.68], [0, 1]);
   const a2y = useTransform(p, [0.45, 0.68], [60, 0]);
   const trustO = useTransform(p, [0, 0.18], [1, 0]);
+  const progO = useTransform(p, [0, 0.04], [0, 0.7]);
 
   // تیلت فقط با ماوس
   const mx = useMotionValue(0);
@@ -47,7 +48,7 @@ export default function Hero() {
         onPointerLeave={() => { mx.set(0); my.set(0); }}>
         <motion.div className={s.glow} style={{ scale: glow }} />
         <motion.div className={s.backdrop} style={{ x: bgX }} aria-hidden>AURUM</motion.div>
-        <motion.div className={s.progress} style={{ scaleY: p }} />
+        <motion.div className={s.progress} style={{ scaleY: p, opacity: progO }} />
 
         <div className={s.copy}>
           <motion.div style={{ opacity: a1, y: a1y }}>

@@ -1,4 +1,4 @@
-.section{padding:clamp(80px,12vw,150px) 0;background:var(--bg)}
+.section{padding:clamp(64px,8vw,110px) 0 clamp(80px,9vw,130px);background:var(--bg)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-inline:var(--gutter);margin-bottom:clamp(30px,5vw,64px)}
 .title{margin-top:16px;max-width:14em}
 .score{display:flex;align-items:center;gap:16px}

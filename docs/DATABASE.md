@@ -21,6 +21,7 @@
 | `users` | کاربران (ورود با پیامک) | ۲ |
 | `carts` | سبد سرور-ساید (TTL) | ۲ |
 | `settings` | بنر ویژه، گزینه‌های ارسال، تنظیمات سایت | ۲ |
+| `media` | اسلات‌های عکس سایت (پر شدن از پنل ادمین) | ۲ |
 
 ### `products`
 ```jsonc
@@ -70,6 +71,13 @@
 ```
 ### `reviews` (فاز ۲)
 `{ productId, orderId, name, rating(1..5), body, status: pending|published|rejected, createdAt }` — فقط برای خریدار تأییدشده؛ میانگین در `products.rating` به‌روزرسانی شود.
+### `media` (فاز ۲ — برای پنل ادمین)
+هر عکس سایت یک **اسلات** با کلید پایدار است؛ UI با همین کلید عکس را می‌خواند و اگر `status: "empty"` بود کاشی خالی برندی نشان می‌دهد.
+```jsonc
+{ "key": "product.noir.gallery.1", "url": "https://cdn…/noir-1.webp", "alt": "…",
+  "ratio": "4/5", "status": "filled", "updatedAt": ISODate, "updatedBy": "admin" }
+```
+کلیدهای فعلی (`lib/media.ts`): `home.story.workshop` · `home.lookbook.1..8` · `product.<slug>.gallery.1..6`. اسکریپت seed همهٔ آن‌ها را خالی می‌سازد. پنل ادمین: آپلود → ذخیره در ذخیره‌ساز (S3/Cloudinary) → upsert روی `key` → `status: "filled"`.
 ### `users` (فاز ۲)
 `{ phone (یکتا), name, addresses[], createdAt }`؛ ورود با کد یک‌بارمصرف پیامکی.
 ### `carts` (فاز ۲)

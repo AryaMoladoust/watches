@@ -74,12 +74,8 @@ export const straps: Strap[] = [
 export const getStrap = (id: string) => straps.find((s) => s.id === id) ?? straps[0];
 export const getProduct = (id: string) => bestsellers.products.find((p) => p.id === id);
 
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
-
 export const productPage = {
   photosTitle: "از نزدیک", othersTitle: "ساعت‌های دیگر",
-  // عکس‌های موقت (Pexels)؛ برای هر محصول می‌تونی `gallery` اختصاصی بدی
-  photos: [px(437037), px(437038), px(440320)],
   home: "خانه", list: "پرفروش‌ها", strap: "بند", chooseStrap: "انتخاب بند",
   free: "بدون هزینهٔ اضافه", add: "افزودن به سبد", currency: "تومان",
   trust: [["۵ سال", "گارانتی معتبر"], ["رایگان", "ارسال سراسری"], ["۷ روز", "ضمانت بازگشت"]],
@@ -98,7 +94,6 @@ export const cartText = {
 };
 
 export const story = {
-  photo: undefined as string | undefined, // عکس کارگاه؛ تا وقتی خالی است، بلوک عکس نمایش داده نمی‌شود
   eyebrow: "داستان برند",
   title: ["هر ثانیه،", "یک داستان"],
   lead: "AURUM با یک باور شروع شد: ساعت خوب فقط زمان را نشان نمی‌دهد، آن را ارزشمند می‌کند.",
@@ -199,6 +194,8 @@ export const footer = {
   ],
   copy: "© ۲۰۲۷ AURUM. تمامی حقوق محفوظ است.",
 };
+
+export const lookbookText = { eyebrow: "گالری", title: "نگاهی از نزدیک" };
 
 export const checkoutText = {
   title: "تکمیل سفارش", empty: "سبد خرید شما خالی است", browse: "مشاهده پرفروش‌ها",

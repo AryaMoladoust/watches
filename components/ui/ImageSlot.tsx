@@ -3,13 +3,13 @@ import { useState } from "react";
 import Image from "next/image";
 import s from "./ImageSlot.module.css";
 
-type Props = { src?: string; alt: string; ratio?: string; className?: string };
+type Props = { src?: string; alt: string; ratio?: string; className?: string; slotKey?: string; fill?: boolean };
 
 // اگه src نباشه یا لود نشه، یک کاشی تیره و ساکت با واترمارک برند نشان داده می‌شود
-export default function ImageSlot({ src, alt, ratio = "4/3", className = "" }: Props) {
+export default function ImageSlot({ src, alt, ratio = "4/3", className = "", slotKey, fill }: Props) {
   const [failed, setFailed] = useState(false);
   return (
-    <div className={`${s.slot} ${className}`} style={{ aspectRatio: ratio }}>
+    <div className={`${s.slot} ${fill ? s.fill : ""} ${className}`} style={fill ? undefined : { aspectRatio: ratio }} data-slot={slotKey}>
       {src && !failed ? (
         <Image src={src} alt={alt} fill sizes="(max-width:860px) 84vw, 33vw" className={s.img} onError={() => setFailed(true)} />
       ) : (

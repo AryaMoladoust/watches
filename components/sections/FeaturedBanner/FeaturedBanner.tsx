@@ -21,8 +21,8 @@ export default function FeaturedBanner() {
   return (
     <section id="featured" ref={ref} className={s.section}>
       <motion.div className={s.card}
-        initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8, ease }}>
+        initial={{ opacity: 0, scale: 0.985 }} whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "0px 0px 14% 0px" }} transition={{ duration: 0.6, ease }}>
         <motion.div className={s.backdrop} style={{ x: bgX }} aria-hidden>EDITION</motion.div>
 
         <div className={s.text}>

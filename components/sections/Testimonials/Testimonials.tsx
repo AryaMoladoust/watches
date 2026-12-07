@@ -24,7 +24,7 @@ export default function Testimonials() {
 
       <Carousel className={s.track} label={c.eyebrow}>
         {c.items.map((t, i) => (
-          <Reveal key={t.name} delay={(i % 3) * 0.06} y={40} className={s.card}>
+          <Reveal key={t.name} delay={(i % 3) * 0.05} y={28} className={s.card}>
             <span className={s.mark} aria-hidden>“</span>
             <p className={s.quote}>{t.quote}</p>
             <div className={s.who}>

@@ -41,4 +41,10 @@ products.forEach((p) =>
     { upsert: true }
   )
 );
-print("Seeded " + products.length + " products (status: draft) and " + straps.length + " straps. Set stock and status:'active' to publish.");
+// اسلات‌های عکس (خالی)؛ پنل ادمین بر اساس key آن‌ها را پر می‌کند (docs/DATABASE.md → media)
+const slots = [{ key: "home.story.workshop", ratio: "16/10", alt: "کارگاه AURUM" }];
+for (let i = 1; i <= 8; i++) slots.push({ key: "home.lookbook." + i, ratio: "4/5", alt: "گالری " + i });
+products.forEach((p) => { for (let i = 1; i <= 6; i++) slots.push({ key: "product." + p.slug + ".gallery." + i, ratio: "4/5", alt: p.name + " " + i }); });
+slots.forEach((s) => d.media.updateOne({ key: s.key }, { $setOnInsert: { ...s, status: "empty", updatedAt: now } }, { upsert: true }));
+
+print("Seeded " + products.length + " products (status: draft) and " + straps.length + " straps and " + slots.length + " empty media slots. Set stock and status:'active' to publish.");

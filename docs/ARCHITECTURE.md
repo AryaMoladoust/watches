@@ -31,6 +31,9 @@ CartProvider    ──►  localStorage("aurum-cart-v1")   فقط { productId, s
 - `CartProvider`: `lines`, `add`, `setQty` (حداکثر ۵), `remove`, `clear`, `open/close`, `ready`.
 - `CartDrawer`: موبایل باتم‌شیت (درگ با pointer events، آستانهٔ ۱۱۰px یا سرعت)، دسکتاپ کشوی کناری؛ قفل اسکرول، تلهٔ فوکوس، Esc بدون انیمیشن، `data-lenis-prevent`.
 
+## اسلات‌های عکس
+`lib/media.ts` کلیدهای ثابت می‌سازد؛ `ImageSlot` هر کدام را با `data-slot` و کاشی خالی نشان می‌دهد. `Lookbook` (۸ کاشی)، گالری ۶تایی صفحهٔ محصول و عکس کارگاه از این‌ها استفاده می‌کنند.
+
 ## نقاط شکست
 `700` اسلایدر افقی · `860` موبایل · `1000` چیدمان تک‌ستونهٔ محصول و پرداخت · `1100` گرید دو ستونه.
 

@@ -5,10 +5,11 @@ import ImageSlot from "@/components/ui/ImageSlot";
 import Watch from "@/components/watch/Watch";
 import { bestsellers, productPage as t, type Product } from "@/lib/content";
 import { toman } from "@/lib/format";
+import { media } from "@/lib/media";
 import s from "./ProductDetails.module.css";
 
 export default function ProductDetails({ product }: { product: Product }) {
-  const photos = product.gallery?.length ? product.gallery : t.photos;
+  const slots = media.product(product.id);
   const others = bestsellers.products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
@@ -20,7 +21,7 @@ export default function ProductDetails({ product }: { product: Product }) {
 
       <Reveal className={s.block}><h2 className={s.h2}>{t.photosTitle}</h2></Reveal>
       <Carousel className={s.photos} label={t.photosTitle}>
-        {photos.map((src, i) => (<ImageSlot key={i} src={src} alt={`${product.name} ${i + 1}`} ratio="4/5" />))}
+        {slots.map((sl, i) => (<ImageSlot key={sl.key} slotKey={sl.key} src={product.gallery?.[i] ?? sl.src} alt={`${product.name} ${i + 1}`} ratio={sl.ratio} />))}
       </Carousel>
 
       <Reveal className={s.block}><h2 className={s.h2}>{t.othersTitle}</h2></Reveal>

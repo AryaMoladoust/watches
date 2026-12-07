@@ -5,6 +5,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import CountUp from "@/components/ui/CountUp";
 import ImageSlot from "@/components/ui/ImageSlot";
+import { media } from "@/lib/media";
 import { story as c } from "@/lib/content";
 import Gears from "./Gears";
 import s from "./Story.module.css";
@@ -27,11 +28,9 @@ export default function Story() {
             <p className={s.lead}>{c.lead}</p>
           </Reveal>
 
-          {c.photo && (
-            <Reveal delay={0.1} className={s.photo}>
-              <ImageSlot src={c.photo} ratio="16/10" alt="کارگاه AURUM" />
-            </Reveal>
-          )}
+          <Reveal delay={0.1} className={s.photo}>
+            <ImageSlot slotKey={media.storyWorkshop.key} src={media.storyWorkshop.src} ratio={media.storyWorkshop.ratio} alt={media.storyWorkshop.alt} />
+          </Reveal>
 
           <ol className={s.chapters}>
             {c.chapters.map(([n, t, d], i) => (

@@ -16,8 +16,8 @@ export default function ProductCard({ item, index }: { item: Product; index: num
   const href = `/products/${item.id}`;
   return (
     <motion.div className={s.card}
-      initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={revealViewport} transition={{ duration: 0.8, ease, delay: (index % 4) * 0.06 }}>
+      initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={revealViewport} transition={{ duration: 0.6, ease, delay: (index % 4) * 0.05 }}>
       <div className={s.top}>
         {item.badge ? <span className={s.badge}>{item.badge}</span> : <span />}
         <button className={`${s.like} ${liked ? s.liked : ""}`} onClick={() => setLiked(!liked)}

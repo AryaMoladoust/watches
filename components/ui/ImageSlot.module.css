@@ -1,3 +1,4 @@
 .slot{position:relative;width:100%;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:radial-gradient(120% 90% at 30% 20%,rgba(216,185,138,.08),transparent 65%),#0d0a09}
 .img{object-fit:cover}
 .empty{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-latin),serif;font-size:clamp(14px,2vw,22px);letter-spacing:.4em;color:rgba(216,185,138,.28)}
+.fill{height:100%;min-height:0}
