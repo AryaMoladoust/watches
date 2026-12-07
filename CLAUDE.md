@@ -23,6 +23,7 @@
 - عملیات کیبوردی (Esc) بدون انیمیشن؛ `prefers-reduced-motion` را رعایت کن.
 
 ## بیلد
+- هنگام کپی زیپ روی پروژه، فایل‌های حذف‌شده پاک نمی‌شوند؛ از git و پاک‌کردن دستی استفاده کنید (مثلاً `components/product/Gallery.*`).
 - قبل از هر تحویل `npm run typecheck` اجرا شود. `typescript.ignoreBuildErrors` در `next.config.mjs` موقت است و باید حذف شود.
 - پراپ‌های SVG مثل `pathLength` را روی `motion.path` نده (تایپ‌خطا در نسخه‌های جدید فریمر)؛ از `stroke-dashoffset` در CSS استفاده کن.
 
