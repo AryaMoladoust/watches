@@ -90,8 +90,7 @@ export default function CheckoutView() {
         <div className={s.done}>
           <svg viewBox="0 0 64 64" width="84" height="84" fill="none" aria-hidden>
             <circle cx="32" cy="32" r="30" stroke="rgba(216,185,138,.35)" strokeWidth="1.5" />
-            <motion.path d="M19 33l9 9 17-19" stroke="#d8b98a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease, delay: 0.15 }} />
+            <path className={s.draw} d="M19 33l9 9 17-19" pathLength={1} stroke="#d8b98a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 0.5 }}>

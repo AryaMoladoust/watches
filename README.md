@@ -15,6 +15,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
 npm run clean      # پاک کردن کش .next
+npm run typecheck  # بررسی خطاهای TypeScript (پیش از push اجرا کنید)
 ```
 اگر بعد از جابه‌جایی فایل‌ها خطای webpack دیدید: سرور را ببندید، `npm run clean` و دوباره `npm run dev`.
 

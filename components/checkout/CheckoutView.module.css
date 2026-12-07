@@ -53,3 +53,6 @@
  .bar i{font-style:normal;font-size:11px;font-weight:400;color:var(--muted)}
  .bar .submit{width:auto;flex:0 0 54%;min-height:50px;font-size:15px}
 }
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s var(--ease) .15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0}}

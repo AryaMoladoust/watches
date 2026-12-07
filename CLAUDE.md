@@ -22,6 +22,10 @@
 - دکمه‌ها `:active { transform: scale(.97) }`؛ هاور فقط داخل `(hover:hover) and (pointer:fine)`.
 - عملیات کیبوردی (Esc) بدون انیمیشن؛ `prefers-reduced-motion` را رعایت کن.
 
+## بیلد
+- قبل از هر تحویل `npm run typecheck` اجرا شود. `typescript.ignoreBuildErrors` در `next.config.mjs` موقت است و باید حذف شود.
+- پراپ‌های SVG مثل `pathLength` را روی `motion.path` نده (تایپ‌خطا در نسخه‌های جدید فریمر)؛ از `stroke-dashoffset` در CSS استفاده کن.
+
 ## قبل از ادعا
 بیلد و تست واقعی انجام نشده مگر صریحاً نوشته شود. «کار می‌کند» ننویس مگر اجرا شده باشد.
 
