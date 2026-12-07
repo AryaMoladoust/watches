@@ -70,7 +70,7 @@ export default function FeaturedBanner() {
           <motion.div className={s.watchBox} style={{ y, rotate }}>
             {c.image
               ? <Image src={c.image} alt={c.name.join(" ")} fill sizes="(max-width:860px) 80vw, 40vw" className={s.photo} />
-              : <Watch className={s.watch} dial="#0b0b0c" strap="#2a1216" />}
+              : <><span className={s.shade} aria-hidden /><Watch className={s.watch} dial="#0b0b0c" strap="#2a1216" /></>}
           </motion.div>
         </div>
       </motion.div>

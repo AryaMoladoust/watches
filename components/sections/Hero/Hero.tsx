@@ -90,6 +90,7 @@ export default function Hero() {
             <motion.div className={s.watchWrap}
               initial={{ opacity: 0, y: 70, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.5, ease, delay: 0.2 }}>
+              <span className={s.shade} aria-hidden />
               <Watch className={s.watch} />
             </motion.div>
           </motion.div>

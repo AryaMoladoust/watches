@@ -80,6 +80,7 @@ export default function ProductView({ product }: { product: Product }) {
                 initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.8, ease }}>
                 <span className={s.glow} />
+                <span className={s.shade} aria-hidden />
                 <Watch className={s.watch} dial={product.dial} metal={product.metal} strap={strap.color}
                   strapKind={strap.kind} strapAccent={strap.accent} strapId={strap.id} animateStrap />
               </motion.div>
@@ -109,7 +110,7 @@ export default function ProductView({ product }: { product: Product }) {
               {product.rating && product.sold && <p className={s.meta}><span className={s.star}>★ {product.rating}</span> · {product.sold}</p>}
               <p className={s.price}><Price value={price} /> <small>{t.currency}</small></p>
             </motion.div>
-            <motion.div className={s.infoBottom} style={{ opacity: i2, y: i2y }}>
+            <motion.div style={{ opacity: i2, y: i2y }}>
               <p className={s.desc}>{product.desc}</p>
               <button className={`${s.cta} ${s.ctaDesk}`} onClick={addToCart}>{t.add}</button>
               <ul className={s.trust}>

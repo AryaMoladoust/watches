@@ -21,7 +21,7 @@ export default function Story() {
           <Gears progress={scrollYProgress} className={s.gears} />
         </div>
 
-        <div className={s.content}>
+        <div>
           <Reveal>
             <Eyebrow>{c.eyebrow}</Eyebrow>
             <h2 className={`title ${s.title}`}>{c.title[0]}<br /><span className="gold">{c.title[1]}</span></h2>

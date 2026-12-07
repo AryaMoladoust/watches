@@ -31,12 +31,20 @@ export default function Watch({
     };
     if (!live) { set(10 + 8 / 60, 8 + 36 / 60, 36); return; }
 
+    // ساعت اتوماتیک ۸ ضربه در ثانیه دارد؛ فقط وقتی «ضربه» عوض شد DOM را تغییر می‌دهیم
+    // تا SVG (و فیلترهایش) در هر فریم دوباره رسم نشود.
     let raf = 0;
+    let lastBeat = -1;
     const tick = () => {
-      const d = new Date();
-      const s = d.getSeconds() + d.getMilliseconds() / 1000;
-      const m = d.getMinutes() + s / 60;
-      set((d.getHours() % 12) + m / 60, m, s);
+      const now = Date.now();
+      const beat = Math.floor(now / 125);
+      if (beat !== lastBeat) {
+        lastBeat = beat;
+        const d = new Date(now);
+        const s = d.getSeconds() + Math.floor(d.getMilliseconds() / 125) / 8;
+        const m = d.getMinutes() + s / 60;
+        set((d.getHours() % 12) + m / 60, m, s);
+      }
       raf = requestAnimationFrame(tick);
     };
     tick();
