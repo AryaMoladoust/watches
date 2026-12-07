@@ -16,7 +16,7 @@ CartProvider    ──►  localStorage("aurum-cart-v1")   فقط { productId, s
 **جریان هدف** (پس از اتصال دیتابیس): `MongoDB → API/Server Components → UI`؛ سرور قیمت را بازمحاسبه می‌کند (`docs/DATABASE.md`، `docs/API.md`).
 
 ## ناوبری و صفحه‌های ثابت
-- `Navbar` (بالا): دسکتاپ لینک‌ها + سبد؛ موبایل فقط لوگو. `MobileNav` (پایین، ≤860): خانه/سبد/منو.
+- `Navbar` (بالا): دسکتاپ لینک‌ها + سبد؛ موبایل فقط لوگو. `MobileNav` (پایین، ≤860): خانه/سبد/محصولات. صفحهٔ `/products`: `ProductsView` (فیلتر کلاینتی با `layoutId`، URL با `replaceState`) و `CatalogCard`؛ شبکهٔ ۲ ستونه موبایل، ۳ تبلت، ۴ دسکتاپ.
 - `/terms`، `/privacy` با `LegalPage` و داده در `lib/legal.ts`؛ `/contact` با `ContactView` و داده در `lib/content.ts` (`business`, `faq`).
 
 ## اسکرول‌سین‌ها

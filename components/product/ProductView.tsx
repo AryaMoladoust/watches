@@ -106,7 +106,7 @@ export default function ProductView({ product }: { product: Product }) {
               {product.badge && <span className={s.badge}>{product.badge}</span>}
               <h1 className={s.name}>{product.name}</h1>
               <p className={s.tag}>{product.tag}</p>
-              <p className={s.meta}><span className={s.star}>★ {product.rating}</span> · {product.sold}</p>
+              {product.rating && product.sold && <p className={s.meta}><span className={s.star}>★ {product.rating}</span> · {product.sold}</p>}
               <p className={s.price}><Price value={price} /> <small>{t.currency}</small></p>
             </motion.div>
             <motion.div className={s.infoBottom} style={{ opacity: i2, y: i2y }}>

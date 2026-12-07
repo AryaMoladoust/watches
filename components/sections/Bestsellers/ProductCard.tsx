@@ -33,7 +33,7 @@ export default function ProductCard({ item, index }: { item: Product; index: num
       <div className={s.info}>
         <Link href={href}><h3>{item.name}</h3></Link>
         <p>{item.tag}</p>
-        <p className={s.rate}><span>★ {item.rating}</span> · {item.sold}</p>
+        {item.rating && item.sold && <p className={s.rate}><span>★ {item.rating}</span> · {item.sold}</p>}
       </div>
       <div className={s.buy}>
         <b>{toman(item.price)} <small>{bestsellers.currency}</small></b>

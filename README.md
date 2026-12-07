@@ -23,7 +23,8 @@ npm run typecheck  # بررسی خطاهای TypeScript (پیش از push اجر
 | مسیر | توضیح |
 |---|---|
 | `/` | صفحهٔ اصلی |
-| `/products/[slug]` | صفحهٔ محصول (`noir`, `verde`, `bleu`, `ivoire`) |
+| `/products` | همهٔ ساعت‌ها با فیلتر مردانه/زنانه (`?category=men\|women`) |
+| `/products/[slug]` | صفحهٔ محصول (۱۶ محصول نمونه؛ `catalog` در `lib/content.ts`) |
 | `/checkout` | تکمیل سفارش |
 | `/terms` · `/privacy` | قوانین و مقررات · حریم خصوصی |
 | `/contact` | تماس با ما و پرسش‌های متداول |
@@ -34,7 +35,8 @@ app/                 layout، مسیرها، globals.css
 components/
   cart/              CartProvider، CartDrawer (باتم‌شیت موبایل / کشوی دسکتاپ)
   checkout/          فرم پرداخت، خلاصهٔ سفارش
-  layout/            Navbar، MobileNav (نوار پایین شیشه‌ای)، Footer، Providers، SmoothScroll
+  catalog/           صفحهٔ محصولات (ProductsView، CatalogCard)
+  layout/            Navbar، MobileNav (نوار پایین شیشه‌ای: خانه | سبد | محصولات)، Footer، Providers، SmoothScroll
   legal/ contact/    صفحه‌های قوانین/حریم خصوصی و تماس
   product/           صحنهٔ اسکرولی محصول، انتخاب بند، جزئیات
   sections/          Hero، TrustBar، Bestsellers، FeaturedBanner، Story، Testimonials

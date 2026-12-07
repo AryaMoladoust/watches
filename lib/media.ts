@@ -7,6 +7,7 @@ const slot = (key: string, alt: string, ratio = "4/5"): MediaSlot => ({ key, alt
 export const media = {
   storyWorkshop: slot("home.story.workshop", "کارگاه AURUM", "16/10"),
   lookbook: Array.from({ length: 8 }, (_, i) => slot(`home.lookbook.${i + 1}`, `گالری ${i + 1}`)),
+  productCard: (id: string, name = id): MediaSlot => slot(`product.${id}.card`, name),
   product: (id: string): MediaSlot[] =>
     Array.from({ length: 6 }, (_, i) => slot(`product.${id}.gallery.${i + 1}`, `${id} ${i + 1}`)),
 };

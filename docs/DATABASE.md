@@ -28,6 +28,7 @@
 {
   "_id": ObjectId,
   "slug": "noir",                         // یکتا؛ آدرس صفحه
+  "category": "men",                      // men | women | unisex (فیلتر /products)
   "name": "Noir Classique",
   "tag": "اتوماتیک · رزگلد",
   "desc": "…",
@@ -77,7 +78,7 @@
 { "key": "product.noir.gallery.1", "url": "https://cdn…/noir-1.webp", "alt": "…",
   "ratio": "4/5", "status": "filled", "updatedAt": ISODate, "updatedBy": "admin" }
 ```
-کلیدهای فعلی (`lib/media.ts`): `home.story.workshop` · `home.lookbook.1..8` · `product.<slug>.gallery.1..6`. اسکریپت seed همهٔ آن‌ها را خالی می‌سازد. پنل ادمین: آپلود → ذخیره در ذخیره‌ساز (S3/Cloudinary) → upsert روی `key` → `status: "filled"`.
+کلیدهای فعلی (`lib/media.ts`): `home.story.workshop` · `home.lookbook.1..8` · `product.<slug>.card` · `product.<slug>.gallery.1..6`. اسکریپت seed همهٔ آن‌ها را خالی می‌سازد. پنل ادمین: آپلود → ذخیره در ذخیره‌ساز (S3/Cloudinary) → upsert روی `key` → `status: "filled"`.
 ### `users` (فاز ۲)
 `{ phone (یکتا), name, addresses[], createdAt }`؛ ورود با کد یک‌بارمصرف پیامکی.
 ### `carts` (فاز ۲)
@@ -86,7 +87,7 @@
 ## ایندکس‌ها
 | کالکشن | ایندکس |
 |---|---|
-| products | `{slug:1}` unique · `{status:1, soldCount:-1}` |
+| products | `{slug:1}` unique · `{status:1, soldCount:-1}` · `{category:1, status:1}` |
 | straps | `{key:1}` unique |
 | orders | `{orderNumber:1}` unique · `{"customer.phone":1, createdAt:-1}` · `{status:1, createdAt:-1}` |
 | reviews | `{productId:1, status:1, createdAt:-1}` |

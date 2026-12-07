@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import Carousel from "@/components/ui/Carousel";
@@ -13,7 +14,7 @@ export default function Bestsellers() {
           <Eyebrow>{c.eyebrow}</Eyebrow>
           <h2 className={`title ${s.title}`}>{c.title}</h2>
         </Reveal>
-        <Reveal delay={0.06}><a href="#" className={s.all}>{c.all}</a></Reveal>
+        <Reveal delay={0.06}><Link href="/products" className={s.all}>{c.all}</Link></Reveal>
       </div>
       <Carousel className={s.track} label={c.eyebrow}>
         {c.products.map((p, i) => (<ProductCard key={p.id} item={p} index={i} />))}

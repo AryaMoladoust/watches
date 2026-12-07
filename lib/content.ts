@@ -4,7 +4,7 @@ export const brand = "AURUM";
 
 export const navLinks = [
   { label: "خانه", href: "/#top" },
-  { label: "پرفروش‌ها", href: "/#bestsellers" },
+  { label: "محصولات", href: "/products" },
   { label: "نسخه محدود", href: "/#featured" },
   { label: "داستان ما", href: "/#story" },
   { label: "تماس", href: "/contact" },
@@ -37,8 +37,10 @@ const ROSE: Metal = ["#f6dcc6", "#cf977a", "#7a4a38"];
 const CHAMP: Metal = ["#f3e6bf", "#c9a96e", "#7a6232"];
 const STEEL: Metal = ["#f2f2f2", "#aeb4bd", "#5d636e"];
 
+export type Category = "men" | "women";
+
 export type Product = {
-  id: string; name: string; tag: string; price: number; desc: string; rating: string; sold: string;
+  id: string; name: string; tag: string; category: Category; price: number; desc: string; rating?: string; sold?: string;
   badge?: string; dial: string; metal: Metal;
   gallery?: string[]; // عکس‌های واقعی اضافه (مثلاً ["/products/noir-1.webp"])
   image?: string; // مسیر عکس داخل public/ (مثلاً "/products/noir.webp")؛ اگه خالی باشه ساعت SVG نشون داده می‌شه
@@ -51,13 +53,13 @@ export const bestsellers = {
   add: "افزودن به سبد",
   currency: "تومان",
   products: [
-    { id: "noir", name: "Noir Classique", tag: "اتوماتیک · رزگلد", price: 86400000, rating: "۴٫۹", sold: "۳۴۰ فروش", badge: "پرفروش", dial: "#0d0d0e", metal: ROSE,
+    { id: "noir", category: "men", name: "Noir Classique", tag: "اتوماتیک · رزگلد", price: 86400000, rating: "۴٫۹", sold: "۳۴۰ فروش", badge: "پرفروش", dial: "#0d0d0e", metal: ROSE,
       desc: "صفحهٔ مشکی با پرداخت سان‌برست، کیس رزگلد و موومنت اتوماتیک ۲۱ جواهر. ساعتی که هم با کت‌وشلوار می‌نشیند و هم با پیراهن ساده." },
-    { id: "verde", name: "Verde Atelier", tag: "اتوماتیک · شامپاین", price: 118900000, rating: "۴٫۸", sold: "۲۱۰ فروش", badge: "جدید", dial: "#16302a", metal: CHAMP,
+    { id: "verde", category: "men", name: "Verde Atelier", tag: "اتوماتیک · شامپاین", price: 118900000, rating: "۴٫۸", sold: "۲۱۰ فروش", badge: "جدید", dial: "#16302a", metal: CHAMP,
       desc: "صفحهٔ سبز جنگلی که زیر نور روز عمق پیدا می‌کند، با کیس شامپاین و شیشهٔ یاقوت کبود ضدخش." },
-    { id: "bleu", name: "Bleu Minuit", tag: "اتوماتیک · استیل", price: 154000000, rating: "۴٫۹", sold: "۱۸۰ فروش", dial: "#1b2540", metal: STEEL,
+    { id: "bleu", category: "men", name: "Bleu Minuit", tag: "اتوماتیک · استیل", price: 154000000, rating: "۴٫۹", sold: "۱۸۰ فروش", dial: "#1b2540", metal: STEEL,
       desc: "آبی نیمه‌شب و استیل ضدزنگ؛ طراحی اسپرت-شیک با مقاومت ۱۰۰ متری در برابر آب." },
-    { id: "ivoire", name: "Ivoire Doré", tag: "مکانیکی · شامپاین", price: 192500000, rating: "۴٫۷", sold: "۱۴۰ فروش", dial: "#2b241b", metal: CHAMP,
+    { id: "ivoire", category: "women", name: "Ivoire Doré", tag: "مکانیکی · شامپاین", price: 192500000, rating: "۴٫۷", sold: "۱۴۰ فروش", dial: "#2b241b", metal: CHAMP,
       desc: "موومنت مکانیکی کوک‌دستی با صفحهٔ عاجی-قهوه‌ای؛ انتخاب کلکسیونرها و دوستداران سنت ساعت‌سازی." },
   ] as Product[],
 };
@@ -72,7 +74,47 @@ export const straps: Strap[] = [
   { id: "bracelet", name: "دستبند فلزی", kind: "metal", color: "#aeb4bd", swatch: "linear-gradient(135deg,#f6dcc6,#cf977a 55%,#7a4a38)", delta: 14000000 },
 ];
 export const getStrap = (id: string) => straps.find((s) => s.id === id) ?? straps[0];
-export const getProduct = (id: string) => bestsellers.products.find((p) => p.id === id);
+const GOLD: Metal = ["#f8e7b4", "#d4af37", "#8a6d1d"];
+const GUN: Metal = ["#d0d3d8", "#6b7079", "#2f333b"];
+
+// نمونه: اسم، قیمت، دسته و توضیح را آزادانه عوض کنید. عکس‌ها از اسلات‌های `lib/media.ts` (پنل ادمین) پر می‌شوند.
+const EXTRA: Product[] = [
+  { id: "acier", category: "men", name: "Acier Sport", tag: "اتوماتیک · استیل", price: 96500000, dial: "#141a22", metal: STEEL,
+    desc: "ساعت اسپرت با کیس استیل ضدزنگ و مقاومت ۱۰۰ متری؛ هم برای هر روز، هم برای آخر هفته." },
+  { id: "onyx", category: "men", name: "Onyx Chrono", tag: "کرونوگراف · مشکی", price: 132000000, dial: "#0a0a0b", metal: GUN,
+    desc: "کرونوگراف مشکی با صفحهٔ مات و کیس خاکستری تیره؛ ظاهری جدی و ورزشی." },
+  { id: "marine", category: "men", name: "Marine Régate", tag: "اتوماتیک · آبی", price: 108000000, dial: "#12304f", metal: STEEL,
+    desc: "الهام‌گرفته از ساعت‌های قایقرانی؛ صفحهٔ آبی عمیق و خوانایی عالی." },
+  { id: "titane", category: "men", name: "Titane Pilote", tag: "اتوماتیک · تیتانیوم", price: 176000000, badge: "جدید", dial: "#1d1f22", metal: GUN,
+    desc: "کیس سبک تیتانیوم و صفحهٔ شب‌خوان؛ ساعتی سبک برای مچ‌های همیشه در حرکت." },
+  { id: "havane", category: "men", name: "Havane Héritage", tag: "مکانیکی · قهوه‌ای", price: 142000000, dial: "#3a2616", metal: CHAMP,
+    desc: "صفحهٔ قهوه‌ای گرم با کیس شامپاین و موومنت مکانیکی؛ حس کلاسیک قدیمی." },
+  { id: "rose", category: "women", name: "Rose Éclat", tag: "اتوماتیک · رزگلد", price: 74500000, dial: "#3a2428", metal: ROSE,
+    desc: "ظریف و گرم با کیس رزگلد و صفحهٔ شرابی؛ مناسب مهمانی و هر روز." },
+  { id: "perle", category: "women", name: "Perle Lumière", tag: "کوارتز · شامپاین", price: 52000000, dial: "#2c2a28", metal: CHAMP,
+    desc: "ساعت سبک و ساده با کیس شامپاین؛ انتخاب اول برای هدیه." },
+  { id: "aurore", category: "women", name: "Aurore Mini", tag: "اتوماتیک · رزگلد", price: 68000000, badge: "جدید", dial: "#2d2230", metal: ROSE,
+    desc: "سایز کوچک‌تر برای مچ‌های باریک، با موومنت اتوماتیک و کیس رزگلد." },
+  { id: "opale", category: "women", name: "Opale Soirée", tag: "اتوماتیک · استیل", price: 84000000, dial: "#1b2a33", metal: STEEL,
+    desc: "کیس استیل براق و صفحهٔ آبی-سبز؛ ظریف و کمی متفاوت." },
+  { id: "celeste", category: "women", name: "Céleste Argent", tag: "کوارتز · نقره‌ای", price: 58500000, dial: "#202a40", metal: STEEL,
+    desc: "ساعت کوارتز با صفحهٔ آبی شب و کیس نقره‌ای؛ سبک و دقیق." },
+  { id: "camelia", category: "women", name: "Camélia Doré", tag: "اتوماتیک · طلایی", price: 128000000, dial: "#2a2418", metal: GOLD,
+    desc: "کیس طلایی و صفحهٔ تیرهٔ گرم؛ ساعتی برای مناسبت‌های خاص." },
+  { id: "soie", category: "women", name: "Soie Rosée", tag: "اتوماتیک · رزگلد", price: 91000000, dial: "#33242b", metal: ROSE,
+    desc: "درخشش نرم رزگلد روی صفحهٔ بادمجانی؛ نرم و لوکس." },
+];
+
+// همهٔ محصولات فروشگاه (صفحهٔ /products). بخش «پرفروش‌ها»ی خانه فقط ۴ محصول اول است.
+export const catalog: Product[] = [...bestsellers.products, ...EXTRA];
+
+export const catalogText = {
+  eyebrow: "فروشگاه", title: "همهٔ ساعت‌ها",
+  lead: "از کلاسیک تا اسپرت؛ مجموعه‌ای منتخب برای آقایان و بانوان.",
+  all: "همه", men: "مردانه", women: "زنانه", add: "افزودن به سبد", currency: "تومان",
+};
+
+export const getProduct = (id: string) => catalog.find((p) => p.id === id);
 
 export const productPage = {
   photosTitle: "از نزدیک", othersTitle: "ساعت‌های دیگر",
@@ -155,7 +197,7 @@ export const legalLinks = [
   { label: "حریم خصوصی", href: "/privacy" },
 ];
 
-export const mobileNavText = { home: "خانه", cart: "سبد خرید", menu: "منو", close: "بستن", call: "تماس تلفنی", chat: "واتساپ" };
+export const mobileNavText = { home: "خانه", cart: "سبد خرید", products: "محصولات" };
 
 // REPLACE: اطلاعات زیر نمونه است؛ قبل از انتشار با اطلاعات واقعی کسب‌وکار جایگزین شود (docs/DEPLOYMENT.md)
 export const business = {
@@ -185,6 +227,7 @@ export const faq = [
 export const footer = {
   blurb: "ساعت‌های منتخب، اصل و ماندگار.",
   links: [
+    { label: "همهٔ ساعت‌ها", href: "/products" },
     { label: "پرسش‌های متداول", href: "/contact#faq" },
     { label: "گارانتی و اصالت", href: "/terms#warranty" },
     { label: "ارسال و بازگشت", href: "/terms#shipping" },

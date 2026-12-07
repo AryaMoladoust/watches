@@ -18,6 +18,7 @@ ensure("products", {
   required: ["slug", "name", "price", "status", "strapKeys", "createdAt"],
   properties: {
     slug: { bsonType: "string", pattern: "^[a-z0-9-]+$" },
+    category: { enum: ["men", "women", "unisex"] },
     name: str, tag: str, desc: str, badge: str,
     price: money,
     dial: str,
@@ -91,6 +92,7 @@ d.createCollection("counters", {}); // ignore if exists
 // ایندکس‌ها
 d.products.createIndex({ slug: 1 }, { unique: true });
 d.products.createIndex({ status: 1, soldCount: -1 });
+d.products.createIndex({ category: 1, status: 1 });
 d.straps.createIndex({ key: 1 }, { unique: true });
 d.orders.createIndex({ orderNumber: 1 }, { unique: true });
 d.orders.createIndex({ "customer.phone": 1, createdAt: -1 });

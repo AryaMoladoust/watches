@@ -3,14 +3,14 @@ import Reveal from "@/components/ui/Reveal";
 import Carousel from "@/components/ui/Carousel";
 import ImageSlot from "@/components/ui/ImageSlot";
 import Watch from "@/components/watch/Watch";
-import { bestsellers, productPage as t, type Product } from "@/lib/content";
+import { catalog, productPage as t, type Product } from "@/lib/content";
 import { toman } from "@/lib/format";
 import { media } from "@/lib/media";
 import s from "./ProductDetails.module.css";
 
 export default function ProductDetails({ product }: { product: Product }) {
   const slots = media.product(product.id);
-  const others = bestsellers.products.filter((p) => p.id !== product.id).slice(0, 3);
+  const others = catalog.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 3);
 
   return (
     <section className={s.details}>
