@@ -5,6 +5,7 @@
 - `Watch`: عقربه‌ها ۸ بار در ثانیه (ضربهٔ ساعت اتوماتیک) به‌روز می‌شوند، نه هر فریم
 - نویز سراسری (`body::after`): بدون `mix-blend-mode`، شفافیت کمتر، روی دستگاه‌های لمسی حذف
 - هیرو: `will-change: transform` برای `.backdrop` و `.glow`
+- رفع خطای تایپ بیلد: `catalog.products.map` در `app/products/[slug]/page.tsx` به `catalog.map` اصلاح شد (`catalog` خودش آرایه است)
 - بیلد: `package-lock.json` قدیمی (Next 16.5 در برابر `^14.2.15`) حذف شد؛ با `npm install` دوباره ساخته شود. `Gallery.*` و `tsconfig.tsbuildinfo` حذف و `exclude` برداشته شد؛ `.gitattributes` (LF) اضافه شد؛ کلاس‌های بدون تعریف `infoBottom` و `content` پاک شدند
 
 ## 0.12.0

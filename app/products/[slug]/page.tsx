@@ -6,7 +6,7 @@ import { catalog, getProduct } from "@/lib/content";
 type Params = { params: { slug: string } };
 
 export function generateStaticParams() {
-  return catalog.products.map((p) => ({ slug: p.id }));
+  return catalog.map((p) => ({ slug: p.id }));
 }
 export function generateMetadata({ params }: Params): Metadata {
   const p = getProduct(params.slug);
