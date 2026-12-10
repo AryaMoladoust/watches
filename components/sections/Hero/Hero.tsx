@@ -10,11 +10,16 @@ import { hero } from "@/lib/content";
 import { MOBILE_QUERY, ease } from "@/lib/motion";
 import s from "./Hero.module.css";
 
+// فنر دسکتاپ (با Lenis) همان قبلی است. روی موبایل اسکرول بومی خودش نرم است؛ فنر قبلی (≈۰٫۹ ثانیه دنباله)
+// بعد از رها کردن انگشت هنوز انیمیشن را می‌کشید و حس «نرسیدن به آخر» می‌داد، پس سریع‌تر و سبک‌تر است.
+const SPRING_DESKTOP = { stiffness: 140, damping: 32, mass: 0.3 };
+const SPRING_MOBILE = { stiffness: 260, damping: 30, mass: 0.35 };
+
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const mobile = useMediaQuery(MOBILE_QUERY);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.3 });
+  const p = useSpring(scrollYProgress, mobile ? SPRING_MOBILE : SPRING_DESKTOP);
 
   // ساعت (روی موبایل ملایم‌تر و بدون جابه‌جایی افقی)
   const scale = useTransform(p, [0, 1], [1, mobile ? 1.12 : 1.35]);
@@ -22,11 +27,14 @@ export default function Hero() {
   const rot = useTransform(p, [0, 1], [0, mobile ? -8 : -12]);
   const glow = useTransform(p, [0, 1], [1, 1.8]);
   const bgX = useTransform(p, [0, 1], ["10%", "-14%"]);
-  // متن‌ها
-  const a1 = useTransform(p, [0, 0.28], [1, 0]);
-  const a1y = useTransform(p, [0, 0.28], [0, -60]);
-  const a2 = useTransform(p, [0.45, 0.68], [0, 1]);
-  const a2y = useTransform(p, [0.45, 0.68], [60, 0]);
+  // متن‌ها — روی موبایل مسیر فشرده است: متن اول زود می‌رود، متن دوم زود می‌آید و «دمِ مرده» ندارد
+  const out = mobile ? [0, 0.3] : [0, 0.28];
+  const into = mobile ? [0.34, 0.66] : [0.45, 0.68];
+  const off = mobile ? 40 : 60;
+  const a1 = useTransform(p, out, [1, 0]);
+  const a1y = useTransform(p, out, [0, -off]);
+  const a2 = useTransform(p, into, [0, 1]);
+  const a2y = useTransform(p, into, [off, 0]);
   const trustO = useTransform(p, [0, 0.18], [1, 0]);
   const progO = useTransform(p, [0, 0.04], [0, 0.7]);
 
@@ -86,7 +94,7 @@ export default function Hero() {
         </div>
 
         <motion.div className={s.watchCol} style={{ x, scale, rotate: rot }}>
-          <motion.div style={{ rotateX: rotX, rotateY: rotY }}>
+          <motion.div style={mobile ? undefined : { rotateX: rotX, rotateY: rotY }}>
             <motion.div className={s.watchWrap}
               initial={{ opacity: 0, y: 70, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.5, ease, delay: 0.2 }}>
