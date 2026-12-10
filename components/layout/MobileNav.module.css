@@ -1,19 +1,21 @@
 .nav{display:none}
 @media(max-width:860px){
- .nav{position:fixed;inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;height:72px;display:grid;grid-template-columns:1fr 100px 1fr;align-items:center;border-radius:30px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);box-shadow:var(--glass-shadow)}
+ .nav{position:fixed;inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;height:72px;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;border-radius:30px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);box-shadow:var(--glass-shadow)}
 }
-.item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:100%;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:color .2s ease,transform .16s var(--ease)}
+/* هر آیتم: ردیف آیکون ۴۰px (جای چرخ‌دنده) + برچسب؛ نشانگر دقیقاً پشت ردیف آیکون می‌نشیند */
+.item{position:relative;z-index:1;display:grid;grid-template-rows:40px 18px;row-gap:2px;justify-items:center;align-content:start;padding-top:7px;height:100%;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:500;line-height:18px;cursor:pointer;transition:color .2s ease,transform .16s var(--ease)}
 .item:active{transform:scale(.94)}
 .active{color:var(--gold)}
-.cart{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border:0;background:none;font:inherit;cursor:pointer}
-.cartBtn{position:absolute;top:-26px;inset-inline:0;margin-inline:auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#1a120c;background:linear-gradient(135deg,#f6dcc6,#d8b98a 55%,#e0a98c);box-shadow:0 12px 28px -6px rgba(224,169,140,.55),0 0 0 6px rgba(9,8,10,.55),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .16s var(--ease)}
-.cart:active .cartBtn{transform:scale(.93)}
-.badge{position:absolute;top:-3px;inset-inline-end:-3px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#0b0908;color:var(--gold);font-size:12px;font-weight:700;border:1px solid rgba(216,185,138,.5)}
-.cartLabel{padding-bottom:10px;font-size:13px;font-weight:500;color:var(--cream)}
+.ico{position:relative;display:grid;place-items:center;width:40px;height:40px}
+.lbl{white-space:nowrap}
+.badge{position:absolute;top:0;inset-inline-end:-2px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#0b0908;color:var(--gold);font-size:11px;font-weight:700;line-height:1;border:1px solid rgba(216,185,138,.5)}
 
-
-/* چرخنده: فقط transform؛ رنگ از currentColor (طلایی روی آیتم‌ها، تیره روی دکمهٔ طلایی سبد) */
-.spinner{display:block;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;opacity:.9;animation:navspin .7s linear infinite;will-change:transform}
-@keyframes navspin{to{transform:rotate(360deg)}}
-@keyframes navpulse{50%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.spinner{animation:navpulse 1.2s ease-in-out infinite;border-top-color:currentColor}}
+/* نشانگر چرخ‌دنده: یک‌سوم عرض نوار؛ فقط transform/opacity */
+.slot{position:absolute;z-index:0;top:7px;inset-inline-start:0;width:33.3333%;height:40px;display:grid;place-items:center;pointer-events:none;will-change:transform}
+.turn{display:block;width:40px;height:40px;will-change:transform}
+.gear{display:block;overflow:visible}
+.gearBody{fill:rgba(216,185,138,.13);stroke:var(--gold);stroke-width:1.3;stroke-linejoin:round}
+.gearRing{fill:none;stroke:var(--gold);stroke-width:.6;opacity:.45}
+.gearLoading{animation:gearspin 1.6s linear infinite}
+@keyframes gearspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gearLoading{animation:none}}
