@@ -22,7 +22,7 @@ export default function MobileNav() {
   return (
     <nav className={s.nav} aria-label="ناوبری اصلی">
       <Link href="/" className={`${s.item} ${onHome ? s.active : ""}`} aria-current={onHome ? "page" : undefined}>
-        <Icon name="home" /><span>{t.home}</span>
+        <Icon name="home" size={26} /><span>{t.home}</span>
       </Link>
 
       <button className={s.cart} onClick={openCart} aria-label={t.cart}>
@@ -37,7 +37,7 @@ export default function MobileNav() {
       </button>
 
       <Link href="/products" className={`${s.item} ${onProducts ? s.active : ""}`} aria-current={onProducts ? "page" : undefined}>
-        <Icon name="watch" /><span>{t.products}</span>
+        <Icon name="watch" size={26} /><span>{t.products}</span>
       </Link>
     </nav>
   );

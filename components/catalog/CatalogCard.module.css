@@ -22,3 +22,4 @@
  .art{border-radius:12px}
  .buy b{font-size:12.5px}
 }
+@media(hover:none){.art svg{filter:none}}

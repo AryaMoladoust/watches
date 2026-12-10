@@ -48,7 +48,7 @@
 /* موبایل و تبلت (≤1000): کادر رنگ‌ها ثابت بالای نوار ناوبری؛ اطلاعات در ستون بالای آن جریان دارد */
 @media(max-width:1000px){
  .stage{height:215vh;height:215svh}
- .pin{--navZone:calc(104px + env(safe-area-inset-bottom));--dockH:170px}
+ .pin{--navZone:calc(114px + env(safe-area-inset-bottom));--dockH:170px}
  .title{margin-top:calc(80px + env(safe-area-inset-top));margin-bottom:10px}
  .name{font-size:clamp(34px,10.4vw,50px)}
  .watchPos{margin-bottom:calc(var(--navZone) + var(--dockH) + 10px)}

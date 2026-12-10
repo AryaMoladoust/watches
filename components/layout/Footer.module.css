@@ -7,4 +7,4 @@
 @media(hover:hover) and (pointer:fine){.top a:hover{color:var(--gold)}}
 .copy{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 @media(max-width:700px){.top{grid-template-columns:1fr 1fr}.top>div{grid-column:1/-1}.footer{padding-top:50px}}
-@media(max-width:860px){.footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}}
+@media(max-width:860px){.footer{padding-bottom:calc(132px + env(safe-area-inset-bottom))}}

@@ -18,7 +18,7 @@
 @media(hover:hover) and (pointer:fine){.card:hover{border-color:rgba(216,185,138,.45)}}
 @media(max-width:1100px){.track{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){
- .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-bottom:10px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);padding-bottom:10px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .track::-webkit-scrollbar{display:none}
  .track li{flex:0 0 88%;scroll-snap-align:start}
  .card{padding:28px 22px 22px}

@@ -5,8 +5,9 @@
 .track{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-inline:var(--gutter)}
 .track>li{display:flex}
 @media(max-width:1100px){.track{grid-template-columns:repeat(2,1fr)}}
+.compact{display:none}
 @media(max-width:700px){
- .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-bottom:6px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- .track::-webkit-scrollbar{display:none}
- .track>li{flex:0 0 82%;scroll-snap-align:start}
+ .rich{display:none}
+ .compact{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-inline:var(--gutter)}
+ .compact>li{min-width:0}
 }

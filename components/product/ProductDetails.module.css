@@ -19,7 +19,7 @@
  .details{padding-bottom:150px}
 }
 @media(max-width:700px){
- .photos,.others{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-bottom:6px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .photos,.others{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);padding-bottom:6px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .photos::-webkit-scrollbar,.others::-webkit-scrollbar{display:none}
  .photos>li{flex:0 0 78%;scroll-snap-align:start}
  .others>li{flex:0 0 66%;scroll-snap-align:start}

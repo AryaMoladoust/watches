@@ -30,3 +30,4 @@
 @media(pointer:coarse){.like{width:44px;height:44px}}
 .info a{display:block}
 .art:active svg{transform:scale(.97)}
+@media(hover:none){.art svg{filter:none}}
