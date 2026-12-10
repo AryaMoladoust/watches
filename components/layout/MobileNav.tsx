@@ -13,9 +13,10 @@ import s from "./MobileNav.module.css";
 // موبایل (≤860): سبد خرید | خانه (وسط) | محصولات — ترتیب از راست به چپ (RTL)
 type Key = "cart" | "home" | "products";
 const ORDER: Key[] = ["cart", "home", "products"];
-const CART_OPEN_DELAY = 380; // کشوی سبد روی نوار را می‌پوشاند؛ این مکث اجازه می‌دهد چرخ‌دنده اول برسد (۰ = فوری)
+const CART_OPEN_DELAY = 750; // کشوی سبد روی نوار را می‌پوشاند؛ این مکث اجازه می‌دهد چرخ‌دنده اول برسد (۰ = فوری)
 const PENDING_MAX_MS = 8000; // اگر ناوبری تمام نشد، نشانگر به آیتم صفحهٔ فعلی برمی‌گردد
-const TRAVEL = { duration: 0.5, ease };
+// حرکت نرم: شتاب ملایم در شروع و ترمز ملایم در پایان (هماهنگ با تأخیرهای CSS آیکون‌ها در MobileNav.module.css)
+const TRAVEL = { duration: 0.85, ease: [0.65, 0, 0.35, 1] as const };
 
 // چرخ‌دنده ۱۰ دندانه (مسیر یک‌بار ساخته می‌شود)
 function gearPath(teeth = 10, ro = 19, ri = 15.6) {
@@ -54,7 +55,6 @@ export default function MobileNav() {
   const sel: Key | null = cartSel || open ? "cart" : pending ?? routeKey;
   if (sel) last.current = ORDER.indexOf(sel); // صفحه‌ای بیرون از سه آیتم (تماس، قوانین...): چرخ‌دنده محو می‌شود و جایش را نگه می‌دارد
   const idx = last.current;
-  const loading = !!pending && sel === pending; // تا آمدن صفحه، چرخ‌دنده آرام می‌چرخد
 
   const go = (to: Key) => {
     if (routeKey === to) return;
@@ -69,14 +69,19 @@ export default function MobileNav() {
 
   return (
     <nav className={s.nav} aria-label="ناوبری اصلی">
-      {/* نشانگر: چرخ‌دنده‌ای که روی نوار می‌غلتد و دور آیتم انتخاب‌شده می‌ماند */}
+      {/* نشانگر: چرخ‌دنده طلایی بزرگ که روی نوار می‌غلتد و پشت آیتم انتخاب‌شده می‌ماند (مثل دایرهٔ طلایی سبد در نسخهٔ اول) */}
       <motion.span className={s.slot} aria-hidden initial={false}
         animate={{ x: `${-idx * 100}%`, opacity: sel ? 1 : 0 }}
         transition={{ x: TRAVEL, opacity: { duration: 0.2 } }}>
         <motion.span className={s.turn} initial={false} animate={{ rotate: -idx * 360 }} transition={TRAVEL}>
-          <svg viewBox="-20 -20 40 40" width="40" height="40" className={`${s.gear} ${loading ? s.gearLoading : ""}`}>
-            <path d={GEAR} className={s.gearBody} />
-            <circle r="12.4" className={s.gearRing} />
+          <svg viewBox="-20 -20 40 40" width="64" height="64" className={s.gear}>
+            <defs>
+              <linearGradient id="navGearFill" gradientUnits="userSpaceOnUse" x1="-20" y1="-20" x2="20" y2="20">
+                <stop offset="0" stopColor="#f6dcc6" /><stop offset=".55" stopColor="#d8b98a" /><stop offset="1" stopColor="#e0a98c" />
+              </linearGradient>
+            </defs>
+            <path d={GEAR} fill="url(#navGearFill)" />
+            <circle r="13.6" className={s.gearRing} />
           </svg>
         </motion.span>
       </motion.span>
@@ -85,8 +90,10 @@ export default function MobileNav() {
         <span className={s.ico}>
           <Icon name="bag" size={24} />
           {count > 0 && (
-            <motion.b key={count} className={s.badge} initial={{ scale: 1.4 }} animate={{ scale: 1 }}
-              transition={{ duration: 0.2, ease }}>{toman(count)}</motion.b>
+            <span className={s.badgeWrap}>
+              <motion.b key={count} className={s.badge} initial={{ scale: 1.4 }} animate={{ scale: 1 }}
+                transition={{ duration: 0.2, ease }}>{toman(count)}</motion.b>
+            </span>
           )}
         </span>
         <span className={s.lbl}>{t.cart}</span>
