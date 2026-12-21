@@ -1,11 +1,8 @@
 "use client";
 import { useRef } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-<<<<<<< HEAD
 import Image from "next/image";
 import Gears from "@/components/sections/Story/Gears";
-=======
->>>>>>> 95dbdf2877731f15b94ca1bb51341a5886e706ef
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import TrustBar from "@/components/sections/TrustBar/TrustBar";
@@ -103,12 +100,7 @@ export default function Hero() {
             <motion.div className={s.watchWrap}
               initial={{ opacity: 0, y: 70, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.5, ease, delay: 0.2 }}>
-<<<<<<< HEAD
               <Image src="/images/hero.jpg" alt="ساعت AURUM" fill priority sizes="(max-width:860px) 100vw, 55vw" className={s.photo} />
-=======
-              <span className={s.shade} aria-hidden />
-              <img className={s.watchPhoto} src="/images/aurum-watch-hero.png" alt="ساعت مکانیکی لوکس AURUM با قاب رزگلد" />
->>>>>>> 95dbdf2877731f15b94ca1bb51341a5886e706ef
             </motion.div>
           </motion.div>
         </motion.div>

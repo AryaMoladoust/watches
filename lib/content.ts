@@ -106,6 +106,10 @@ const EXTRA: Product[] = [
 ];
 
 // همهٔ محصولات فروشگاه (صفحهٔ /products). بخش «پرفروش‌ها»ی خانه فقط ۴ محصول اول است.
+// عکس‌های موقت (بریده از پوستر طرح)؛ با عکس واقعی محصول جایگزین شوند.
+for (const p of bestsellers.products as Product[])
+  if (["noir", "verde", "bleu", "ivoire"].includes(p.id)) p.image = `/images/${p.id}.jpg`;
+
 const productPhoto = "/images/aurum-watch-hero.png";
 // تصویر عکاسی‌شدهٔ فعلی به‌عنوان تصویر جایگزین تا زمان بارگذاری عکس اختصاصی هر SKU.
 export const catalog: Product[] = [...bestsellers.products, ...EXTRA].map((product) => ({
@@ -268,6 +272,3 @@ export const paymentOptions = [
   { id: "gateway", name: "پرداخت آنلاین", desc: "درگاه امن بانکی" },
   { id: "card", name: "کارت به کارت", desc: "اطلاعات حساب بعد از ثبت سفارش نمایش داده می‌شود" },
 ];
-
-// عکس‌های موقت (بریده از پوستر طرح)؛ با عکس واقعی محصول جایگزین شوند.
-for (const p of catalog) if (["noir", "verde", "bleu", "ivoire"].includes(p.id)) p.image = `/images/${p.id}.jpg`;
