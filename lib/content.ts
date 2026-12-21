@@ -12,7 +12,7 @@ export const navLinks = [
 
 export const hero = {
   eyebrow: "کالکشن جدید ۲۰۲۷",
-  lines: ["زمان را", "با شکوه", "به دست بگیر"],
+  lines: ["ظرافت", "بی‌زمان"],
   lead: "ساعت‌های مکانیکی و اتوماتیک با طراحی ماندگار؛ منتخب، اصل و با گارانتی معتبر.",
   primary: { label: "مشاهده پرفروش‌ها", href: "/#bestsellers" },
   secondary: { label: "داستان برند", href: "/#story" },
@@ -262,3 +262,6 @@ export const paymentOptions = [
   { id: "gateway", name: "پرداخت آنلاین", desc: "درگاه امن بانکی" },
   { id: "card", name: "کارت به کارت", desc: "اطلاعات حساب بعد از ثبت سفارش نمایش داده می‌شود" },
 ];
+
+// عکس‌های موقت (بریده از پوستر طرح)؛ با عکس واقعی محصول جایگزین شوند.
+for (const p of catalog) if (["noir", "verde", "bleu", "ivoire"].includes(p.id)) p.image = `/images/${p.id}.jpg`;

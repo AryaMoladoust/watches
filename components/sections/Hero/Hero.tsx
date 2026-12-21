@@ -1,7 +1,8 @@
 "use client";
 import { useRef } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import Watch from "@/components/watch/Watch";
+import Image from "next/image";
+import Gears from "@/components/sections/Story/Gears";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import TrustBar from "@/components/sections/TrustBar/TrustBar";
@@ -22,9 +23,9 @@ export default function Hero() {
   const p = useSpring(scrollYProgress, mobile ? SPRING_MOBILE : SPRING_DESKTOP);
 
   // ساعت (روی موبایل ملایم‌تر و بدون جابه‌جایی افقی)
-  const scale = useTransform(p, [0, 1], [1, mobile ? 1.12 : 1.35]);
-  const x = useTransform(p, [0, 1], ["0%", mobile ? "0%" : "22%"]);
-  const rot = useTransform(p, [0, 1], [0, mobile ? -8 : -12]);
+  const scale = useTransform(p, [0, 1], [1, mobile ? 1.06 : 1.15]);
+  const x = useTransform(p, [0, 1], ["0%", mobile ? "0%" : "8%"]);
+  const rot = useTransform(p, [0, 1], [0, mobile ? -3 : -5]);
   const glow = useTransform(p, [0, 1], [1, 1.8]);
   const bgX = useTransform(p, [0, 1], ["10%", "-14%"]);
   // متن‌ها — روی موبایل مسیر فشرده است: متن اول زود می‌رود، متن دوم زود می‌آید و «دمِ مرده» ندارد
@@ -56,6 +57,7 @@ export default function Hero() {
         onPointerLeave={() => { mx.set(0); my.set(0); }}>
         <motion.div className={s.glow} style={{ scale: glow }} />
         <motion.div className={s.backdrop} style={{ x: bgX }} aria-hidden>AURUM</motion.div>
+        <Gears progress={p} className={s.gears} />
         <motion.div className={s.progress} style={{ scaleY: p, opacity: progO }} />
 
         <div className={s.copy}>
@@ -98,8 +100,7 @@ export default function Hero() {
             <motion.div className={s.watchWrap}
               initial={{ opacity: 0, y: 70, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.5, ease, delay: 0.2 }}>
-              <span className={s.shade} aria-hidden />
-              <Watch className={s.watch} />
+              <Image src="/images/hero.jpg" alt="ساعت AURUM" fill priority sizes="(max-width:860px) 100vw, 55vw" className={s.photo} />
             </motion.div>
           </motion.div>
         </motion.div>

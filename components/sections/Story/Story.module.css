@@ -22,3 +22,5 @@
 }
 
 .photo{margin-top:clamp(28px,4vw,48px)}
+
+.movement{display:block;width:100%;border-radius:20px;margin-bottom:24px}

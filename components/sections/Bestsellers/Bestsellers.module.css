@@ -11,3 +11,12 @@
  .compact{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-inline:var(--gutter)}
  .compact>li{min-width:0}
 }
+
+/* نوار کرم طبق طرح تأییدشده؛ کارت‌ها تیره می‌مانند */
+.section{background:#eadfce}
+.head{color:#22190f}
+.head .all{color:#6e4f24}
+.head span,.head h2,.head h2 *{color:#22190f;background:none;-webkit-text-fill-color:currentColor}
+.track>li,.compact>li{background:var(--bg2);color:var(--cream);border-radius:18px;overflow:hidden}
+.head div>span,.head div>div{color:#6e4f24}
+.head p,.head [class*="eyebrow"],.head [class*="Eyebrow"]{color:#6e4f24}

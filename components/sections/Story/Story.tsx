@@ -18,6 +18,7 @@ export default function Story() {
     <section id="story" ref={ref} className={s.section}>
       <div className={s.grid}>
         <div className={s.visual}>
+          <img src="/images/movement.jpg" alt="موتور ساعت" className={s.movement} />
           <Gears progress={scrollYProgress} className={s.gears} />
         </div>
 
