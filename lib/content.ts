@@ -106,7 +106,13 @@ const EXTRA: Product[] = [
 ];
 
 // همهٔ محصولات فروشگاه (صفحهٔ /products). بخش «پرفروش‌ها»ی خانه فقط ۴ محصول اول است.
-export const catalog: Product[] = [...bestsellers.products, ...EXTRA];
+const productPhoto = "/images/aurum-watch-hero.png";
+// تصویر عکاسی‌شدهٔ فعلی به‌عنوان تصویر جایگزین تا زمان بارگذاری عکس اختصاصی هر SKU.
+export const catalog: Product[] = [...bestsellers.products, ...EXTRA].map((product) => ({
+  ...product,
+  image: product.image || productPhoto,
+  gallery: product.gallery?.length ? product.gallery : [productPhoto, productPhoto, productPhoto],
+}));
 
 export const catalogText = {
   eyebrow: "فروشگاه", title: "همهٔ ساعت‌ها",

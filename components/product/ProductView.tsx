@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import Watch from "@/components/watch/Watch";
 import { useCart } from "@/components/cart/CartProvider";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { getStrap, productPage as t, straps, type Product } from "@/lib/content";
@@ -81,8 +80,7 @@ export default function ProductView({ product }: { product: Product }) {
                 transition={{ duration: 0.8, ease }}>
                 <span className={s.glow} />
                 <span className={s.shade} aria-hidden />
-                <Watch className={s.watch} dial={product.dial} metal={product.metal} strap={strap.color}
-                  strapKind={strap.kind} strapAccent={strap.accent} strapId={strap.id} animateStrap />
+                <img className={s.watchPhoto} src={product.image || "/images/aurum-watch-hero.png"} alt={`نمای نزدیک ${product.name}`} />
               </motion.div>
             </motion.div>
           </div>

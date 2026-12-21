@@ -24,3 +24,6 @@
  .photos>li{flex:0 0 78%;scroll-snap-align:start}
  .others>li{flex:0 0 66%;scroll-snap-align:start}
 }
+
+.art img{width:100%;height:100%;object-fit:cover;object-position:68% center;border-radius:18px;mix-blend-mode:screen;transition:transform .7s var(--ease)}
+@media(hover:hover) and (pointer:fine){.card:hover .art img{transform:scale(1.05)}}

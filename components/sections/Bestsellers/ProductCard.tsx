@@ -3,7 +3,6 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import Watch from "@/components/watch/Watch";
 import { useCart } from "@/components/cart/CartProvider";
 import { bestsellers, straps, type Product } from "@/lib/content";
 import { toman } from "@/lib/format";
@@ -26,9 +25,7 @@ export default function ProductCard({ item, index }: { item: Product; index: num
         </button>
       </div>
       <Link href={href} className={s.art} aria-label={item.name}>
-        {item.image
-          ? <Image src={item.image} alt={item.name} fill sizes="(max-width:700px) 80vw, 25vw" className={s.photo} />
-          : <Watch dial={item.dial} metal={item.metal} live={false} />}
+        <Image src={item.image || "/images/aurum-watch-hero.png"} alt={item.name} fill sizes="(max-width:700px) 80vw, 25vw" className={s.photo} />
       </Link>
       <div className={s.info}>
         <Link href={href}><h3>{item.name}</h3></Link>
