@@ -1,15 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Watch from "@/components/watch/Watch";
 import ImageSlot from "@/components/ui/ImageSlot";
 import { productPage as t, type Product, type Strap } from "@/lib/content";
 import s from "./Gallery.module.css";
 
-const VIEW = {
-  full: undefined,
-  dial: "56 56 288 288",
-  crown: "232 120 160 160",
-} as const;
+
 
 type Slide = { key: "full" | "dial" | "crown" | "photo"; label: string; src?: string };
 
@@ -46,11 +41,7 @@ export default function Gallery({ product, strap }: { product: Product; strap: S
 
   const art = (sl: Slide, big: boolean) => {
     if (sl.key === "photo") return <ImageSlot src={sl.src} alt={sl.label} ratio="1/1" label={big ? "جای عکس روی مچ" : ""} className={s.photo} />;
-    return (
-      <Watch className={s.svg} dial={product.dial} metal={product.metal} live={big && sl.key !== "crown"}
-        viewBox={VIEW[sl.key]} strap={strap.color} strapKind={strap.kind} strapAccent={strap.accent}
-        strapId={strap.id} animateStrap={big && sl.key === "full"} />
-    );
+    return <ImageSlot src={product.image || "/images/aurum-watch-hero.png"} alt={`${product.name} ${sl.label}`} ratio="1/1" className={s.photo} />;
   };
 
   return (

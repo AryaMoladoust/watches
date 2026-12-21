@@ -48,3 +48,5 @@
  .handle{display:none}
  .head{padding-top:18px}
 }
+
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:68% center;mix-blend-mode:screen}

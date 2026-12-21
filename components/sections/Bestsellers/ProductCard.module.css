@@ -25,9 +25,11 @@
 }
 @media(max-width:700px){.art{height:250px}.info h3{font-size:22px}}
 
-.photo{object-fit:contain}
+.photo{object-fit:cover;object-position:68% center;border-radius:20px;mix-blend-mode:screen;transition:transform .8s var(--ease)}
 .buy b{letter-spacing:.01em}
 @media(pointer:coarse){.like{width:44px;height:44px}}
 .info a{display:block}
 .art:active svg{transform:scale(.97)}
 @media(hover:none){.art svg{filter:none}}
+
+@media(hover:hover) and (pointer:fine){.card:hover .photo{transform:scale(1.07)}}
